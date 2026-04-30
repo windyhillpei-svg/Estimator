@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Planning — Windy Hill Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:    #2D4A2D;
+  --forest-dk: #1E3220;
+  --forest-lt: #3d6b3d;
+  --gold:      #F5A623;
+  --gold-lt:   #FEF3C7;
+  --gold-dk:   #C47D0E;
+  --offwhite:  #F8F6F1;
+  --sand:      #EDE9E0;
+  --ink:       #1A1A14;
+  --ink-mid:   #4A4A3A;
+  --ink-lt:    #8A8A72;
+  --border:    rgba(26,26,20,0.1);
+  --border-md: rgba(26,26,20,0.18);
+  --radius:    10px;
+  --radius-sm: 7px;
+  --shadow:    0 2px 8px rgba(0,0,0,0.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--offwhite);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* ── Header ── */
+.site-header{background:var(--forest);padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.25)}
+.logo-img{height:52px;width:auto;display:block}
+.header-right{text-align:right}
+.header-phone{font-size:14px;color:rgba(255,255,255,0.7)}
+.header-phone a{color:var(--gold);text-decoration:none;font-weight:600}
+.header-tagline{font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px}
+
+/* ── Progress ── */
+.prog-wrap{background:var(--forest-dk);padding:0 2rem;height:44px;display:flex;align-items:center;gap:1.5rem;border-bottom:1px solid rgba(255,255,255,0.08);position:sticky;top:72px;z-index:110}
+/* When gauge is visible, prog-wrap moves below it */
+.gauge-visible .prog-wrap{top:136px}
+.prog-bar{flex:1;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.5s ease;width:5%}
+.prog-label{font-size:12px;color:rgba(255,255,255,0.5);white-space:nowrap;font-family:'Oswald',sans-serif;letter-spacing:0.05em}
+
+/* ── Budget Gauge ── */
+.top-gauge-wrap{background:var(--forest-dk);border-bottom:1px solid rgba(255,255,255,0.1);padding:10px 0;position:sticky;top:72px;z-index:115}
+.gauge-inner{background:white;border-radius:var(--radius-sm);padding:12px 16px;box-shadow:var(--shadow)}
+.gauge-wrap{display:none;background:white;border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.gauge-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.gauge-label{font-size:12px;color:var(--ink-lt);font-weight:500;letter-spacing:0.02em}
+.gauge-status-text{font-size:13px;font-weight:600;transition:color .3s}
+.gauge-status-text.ok{color:#2D5A2D}
+.gauge-status-text.warn{color:#C47D0E}
+.gauge-status-text.over{color:#991B1B}
+.gauge-track{height:6px;border-radius:3px;background:var(--sand);overflow:hidden}
+.gauge-fill{height:100%;border-radius:3px;transition:width .4s ease,background .4s ease;max-width:100%}
+.gauge-fill.ok{background:#4a8f4a}
+.gauge-fill.warn{background:var(--gold)}
+.gauge-fill.over{background:#DC2626}
+.gauge-sub{font-size:11px;margin-top:6px;color:var(--ink-lt);line-height:1.5}
+
+/* ── Main ── */
+.main{max-width:740px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+
+/* ── Steps ── */
+.step{display:none;animation:fadeUp 0.28s ease}
+.step.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-eyebrow{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:0.4rem}
+.step-title{font-family:'Oswald',sans-serif;font-size:34px;font-weight:600;line-height:1.15;color:var(--forest);margin-bottom:0.5rem;letter-spacing:-0.01em}
+.step-sub{font-size:15px;color:var(--ink-mid);line-height:1.65;margin-bottom:2rem;max-width:580px}
+
+/* ── Hero intro ── */
+.hero-intro{background:var(--forest);border-radius:var(--radius);padding:2rem 2rem 1.75rem;margin-bottom:2.5rem;color:white}
+.hero-intro h1{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:white;margin-bottom:0.6rem;line-height:1.2}
+.hero-intro p{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.65;margin-bottom:1.25rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px}
+.hero-badge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:12px;color:rgba(255,255,255,0.85);font-weight:500}
+
+/* ── Context box ── */
+.context-box{background:white;border:1px solid var(--border);border-left:3px solid var(--forest);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin-bottom:1.75rem;box-shadow:var(--shadow)}
+.context-box-lbl{font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--forest);margin-bottom:0.3rem}
+.context-box p{font-size:14px;color:var(--ink);line-height:1.65}
+
+/* ── Drafting fee card ── */
+.draft-info-card{background:var(--offwhite);border:1px solid var(--border-md);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-top:1rem}
+.draft-info-title{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;color:var(--forest);margin-bottom:0.75rem;letter-spacing:0.02em}
+.draft-phase-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);gap:12px}
+.draft-phase-row:last-of-type{border-bottom:none;padding-bottom:0}
+.draft-phase-name{font-size:13px;font-weight:600;color:var(--ink)}
+.draft-phase-desc{font-size:12px;color:var(--ink-lt);margin-top:2px;line-height:1.4}
+.draft-phase-fee{font-size:13px;font-weight:600;color:var(--forest);white-space:nowrap;text-align:right}
+.draft-phase-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;margin-top:3px;background:var(--gold-lt);color:var(--gold-dk)}
+.draft-credit-note{font-size:12px;color:var(--ink-mid);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);line-height:1.55}
+
+/* ── Simplified path note ── */
+.simplified-note{background:#F2F7F2;border:1px solid #a3c8a3;border-radius:var(--radius-sm);padding:12px 15px;margin-bottom:1.25rem;font-size:13px;color:#1E3220;line-height:1.6}
+
+/* ── Section headings ── */
+.shd{font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--forest);margin:1.5rem 0 0.6rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.shd-plain{font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--forest);margin:1.5rem 0 0.6rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border)}
+
+/* ── Info icon / tooltip ── */
+.info-wrap{position:relative;display:inline-flex;align-items:center}
+.tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--forest-dk);color:white;font-size:12px;line-height:1.55;padding:9px 13px;border-radius:var(--radius-sm);width:268px;pointer-events:none;opacity:0;transition:opacity .18s;z-index:200;font-family:'Source Sans 3',sans-serif;font-weight:400;box-shadow:0 4px 16px rgba(0,0,0,0.22)}
+.tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--forest-dk)}
+.info-icon:hover + .tooltip,.info-icon:focus + .tooltip{opacity:1}
+
+/* ── Option grids ── */
+.og {display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-bottom:0.5rem}
+.og2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:0.5rem}
+.og3{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:0.5rem}
+
+/* ── Option card ── */
+.oc{border:1.5px solid var(--border-md);border-radius:var(--radius);cursor:pointer;background:white;transition:border-color .15s,background .15s,transform .1s;user-select:none;box-shadow:var(--shadow);overflow:hidden}
+.oc:hover:not(.locked){border-color:var(--forest-lt);background:#F2F7F2}
+.oc:active:not(.locked){transform:scale(0.98)}
+.oc.sel{border:2px solid var(--forest) !important;background:#EBF5EB !important}
+.oc.sel .oc-lb{color:var(--forest) !important}
+.oc.sel .oc-sl{color:var(--forest-lt) !important}
+.oc.locked{opacity:0.28;cursor:not-allowed;pointer-events:none}
+.oc-lb{font-size:14px;font-weight:600;color:var(--ink);pointer-events:none}
+.oc-sl{font-size:12px;color:var(--ink-lt);margin-top:4px;line-height:1.4;pointer-events:none}
+.oc-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:6px;background:var(--sand);color:var(--ink-lt);pointer-events:none}
+/* Cards WITHOUT images keep original padding + min-height */
+.oc:not(.has-img){padding:14px 13px;min-height:82px}
+/* Cards WITH images get padding on the text area only */
+.oc.has-img .oc-lb,.oc.has-img .oc-sl,.oc.has-img .oc-tag{padding-left:13px;padding-right:13px}
+.oc.has-img .oc-lb{padding-top:10px}
+.oc.has-img .oc-sl{padding-bottom:2px}
+.oc.has-img .oc-tag{padding-bottom:8px;display:block}
+
+/* ── Card image wrapper + zoom ── */
+.oc-img-wrap{height:64px;overflow:hidden;border-radius:0;flex-shrink:0;pointer-events:none}
+.oc-img{height:100%;width:100%;background-size:cover;background-position:center;background-color:var(--sand);transition:transform 0.28s ease;pointer-events:none}
+.oc:hover:not(.locked) .oc-img{transform:scale(1.07)}
+
+/* ── Feature card (swatch) ── */
+.fc{border:1.5px solid var(--border-md);border-radius:var(--radius);overflow:hidden;cursor:pointer;background:white;transition:border-color .15s,transform .1s;user-select:none;box-shadow:var(--shadow);position:relative}
+.fc:hover:not(.locked){border-color:var(--forest-lt)}
+.fc:active:not(.locked){transform:scale(0.98)}
+.fc.sel{border:2px solid var(--forest) !important}
+.fc.sel .fc-lb{color:var(--forest) !important}
+.fc.locked{opacity:0.28;cursor:not-allowed;pointer-events:none}
+.fc-swatch{height:56px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:0.04em;padding:0 10px;text-align:center;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;pointer-events:none}
+.fc-body{padding:8px 11px 10px;position:relative;z-index:1;pointer-events:none}
+.fc-lb{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.fc-sl{font-size:11px;color:var(--ink-lt);line-height:1.4}
+.fc .tooltip{z-index:9999}
+
+/* ── Vision priority cards ── */
+.priority-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:0.5rem}
+.pcard{border:1.5px solid var(--border-md);border-radius:var(--radius);padding:16px 14px;cursor:pointer;background:white;transition:border-color .15s,background .15s,transform .1s;user-select:none;box-shadow:var(--shadow)}
+.pcard:hover:not(.maxed){border-color:var(--forest-lt);background:#F2F7F2}
+.pcard:active:not(.maxed){transform:scale(0.98)}
+.pcard.sel{border:2px solid var(--forest) !important;background:#EBF5EB !important}
+.pcard.sel .pcard-lb{color:var(--forest) !important}
+.pcard.maxed:not(.sel){opacity:0.42;cursor:not-allowed}
+.pcard-icon{font-size:22px;margin-bottom:8px}
+.pcard-lb{font-size:14px;font-weight:600;color:var(--ink)}
+.pcard-sl{font-size:12px;color:var(--ink-lt);margin-top:3px;line-height:1.4}
+.priority-counter{font-size:12px;color:var(--ink-lt);margin-bottom:0.75rem}
+.priority-counter span{font-weight:600;color:var(--forest)}
+
+/* ── Priority sliders ── */
+.pslider-wrap{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.pslider-intro{font-size:13px;color:var(--ink-mid);margin-bottom:1.25rem;line-height:1.6}
+.psl-row{margin-bottom:16px}
+.psl-row:last-child{margin-bottom:0}
+.psl-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.psl-label{font-size:13px;font-weight:600;color:var(--ink)}
+.psl-val{font-size:12px;font-weight:600;color:var(--forest)}
+.psl-desc{font-size:11px;color:var(--ink-lt);margin-bottom:6px}
+.psl-row input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--sand);outline:none}
+.psl-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--forest);cursor:pointer;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+
+/* ── Sliders ── */
+.sl-wrap{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.sl-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.sl-row:last-child{margin-bottom:0}
+.sl-row label{font-size:13px;color:var(--ink-mid);min-width:130px;font-weight:500;display:flex;align-items:center;gap:5px}
+.sl-row input[type=range]{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--sand);outline:none}
+.sl-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--forest);cursor:pointer;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.sl-val{font-size:13px;font-weight:600;color:var(--forest);min-width:100px;text-align:right}
+
+/* ── Checkboxes ── */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem}
+.ci{display:flex;align-items:center;gap:10px;border:1.5px solid var(--border-md);border-radius:var(--radius-sm);padding:10px 13px;cursor:pointer;background:white;transition:border-color .15s;box-shadow:var(--shadow)}
+.ci:hover{border-color:var(--forest-lt)}
+.ci input[type=checkbox]{width:16px;height:16px;accent-color:var(--forest);flex-shrink:0;cursor:pointer}
+.ci label{font-size:13px;color:var(--ink);cursor:pointer;line-height:1.3}
+
+/* ── Form inputs ── */
+.ir{margin-bottom:1rem}
+.ir label{display:block;font-size:13px;color:var(--ink-mid);margin-bottom:5px;font-weight:500}
+.ir input,.ir select,.ir textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border-md);border-radius:var(--radius-sm);font-size:14px;font-family:'Source Sans 3',sans-serif;color:var(--ink);background:white;outline:none;transition:border-color .15s}
+.ir input:focus,.ir select:focus,.ir textarea:focus{border-color:var(--forest)}
+
+/* ── Upload ── */
+.upload-area{border:2px dashed var(--border-md);border-radius:var(--radius);padding:1.75rem;text-align:center;cursor:pointer;background:white;margin-bottom:1.25rem;transition:border-color .15s,background .15s}
+.upload-area:hover{border-color:var(--forest);background:#F2F7F2}
+.upload-area .u-icon{font-size:28px;margin-bottom:8px}
+.upload-area p{font-size:14px;color:var(--ink-mid);margin-bottom:3px}
+.upload-name{font-size:13px;color:var(--forest);font-weight:600;margin-top:8px}
+
+/* ── Validation ── */
+.val-error{display:none;background:#FEE2E2;border:1px solid #FCA5A5;border-radius:var(--radius-sm);padding:11px 16px;margin-bottom:1rem;font-size:13px;color:#991B1B;line-height:1.55;animation:shake .25s ease}
+.val-error.visible{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ── Nav ── */
+.nav{display:flex;gap:10px;margin-top:2rem}
+.btn-back{background:transparent;border:1.5px solid var(--border-md);border-radius:var(--radius-sm);padding:11px 18px;font-size:14px;font-family:'Source Sans 3',sans-serif;cursor:pointer;color:var(--ink-mid);font-weight:500;transition:border-color .15s,background .15s}
+.btn-back:hover{border-color:var(--ink-mid);background:var(--sand)}
+.btn-next{flex:1;background:var(--forest);color:white;border:none;border-radius:var(--radius-sm);padding:12px 20px;font-size:15px;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:0.04em;cursor:pointer;transition:background .15s,transform .1s}
+.btn-next:hover{background:var(--forest-lt)}
+.btn-next:active{transform:scale(0.99)}
+
+/* ── Elec badge ── */
+.elec-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:.5rem}
+.elec-badge.ok{background:#EBF5EB;color:#2D5A2D}
+.elec-badge.warn{background:var(--gold-lt);color:#92400E}
+
+/* ── Callouts ── */
+.info-callout{background:#EBF5EB;border:1px solid #7DB87D;border-radius:var(--radius-sm);padding:12px 15px;margin-bottom:1rem;font-size:13px;color:#1E3220;line-height:1.55}
+.warn-callout{background:var(--gold-lt);border:1px solid #FCD34D;border-radius:var(--radius-sm);padding:12px 15px;margin-bottom:1rem;font-size:13px;color:#78350F;line-height:1.55}
+
+/* ── Result ── */
+.result-hero{background:var(--forest);border-radius:var(--radius);padding:2rem;color:white;margin-bottom:1.25rem}
+.rh-eyebrow{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:6px}
+.rh-range{font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;line-height:1.05;color:var(--gold);margin-bottom:8px;letter-spacing:-0.01em}
+.rh-note{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.55}
+.rc{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.rc-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;color:var(--forest);margin-bottom:12px;letter-spacing:0.02em}
+.srow{display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border:none}
+.srow-lbl{color:var(--ink-lt);flex-shrink:0;margin-right:12px}
+.srow-val{font-weight:500;color:var(--ink);text-align:right}
+.cost-sect-lbl{font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink-lt);margin:12px 0 6px}
+.cost-total-row{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding:10px 0;border-top:1.5px solid var(--border-md);margin-top:4px;color:var(--ink)}
+.cost-hst-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:var(--ink-mid)}
+.cost-grand{display:flex;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;color:var(--forest);padding:12px 0;border-top:2px solid var(--forest);margin-top:6px}
+.rebate-note{font-size:11px;color:var(--ink-lt);margin-top:4px;line-height:1.55}
+
+/* ── Draftsman callout ── */
+.draft-box{background:var(--gold-lt);border:1px solid #FCD34D;border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.draft-box-title{font-family:'Oswald',sans-serif;font-size:14px;font-weight:500;color:#92400E;margin-bottom:.35rem;letter-spacing:0.02em}
+.draft-box p{font-size:13px;color:#78350F;line-height:1.55}
+
+/* ── Over banner ── */
+.over-banner{background:#FEE2E2;border:1px solid #FCA5A5;border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:1.25rem;font-size:14px;color:#991B1B;line-height:1.6}
+
+/* ── Swap cards (directional, no amounts) ── */
+.swap-card{border:1.5px solid var(--border-md);border-radius:var(--radius-sm);padding:13px 15px;margin-bottom:8px;background:white;transition:border-color .2s,background .2s;box-shadow:var(--shadow)}
+.swap-card.applied{border-color:var(--forest);background:#EBF5EB}
+.swap-desc{font-size:13px;color:var(--ink);line-height:1.5;margin-bottom:8px}
+.swap-card.applied .swap-desc{color:var(--forest-dk)}
+.swap-btn{background:transparent;border:1.5px solid var(--forest);color:var(--forest);border-radius:5px;padding:5px 14px;font-size:12px;font-weight:600;font-family:'Source Sans 3',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.swap-btn:hover{background:#EBF5EB}
+.swap-btn.done{background:var(--forest);color:white;cursor:default}
+
+/* ── CTA ── */
+.cta-box{background:var(--forest);border-radius:var(--radius);padding:1.75rem 2rem;margin-bottom:1rem}
+.cta-box h3{font-family:'Oswald',sans-serif;font-size:24px;font-weight:600;color:white;margin-bottom:.5rem;letter-spacing:0.01em}
+.cta-box p{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.6;margin-bottom:1.25rem}
+.btn-cta-p{display:block;width:100%;background:var(--gold);color:var(--forest-dk);border:none;border-radius:var(--radius-sm);padding:13px 20px;font-size:15px;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:0.04em;cursor:pointer;margin-bottom:8px;transition:background .15s;text-align:center;text-decoration:none}
+.btn-cta-p:hover{background:#e8991a}
+.btn-cta-s{display:block;width:100%;background:transparent;color:rgba(255,255,255,0.85);border:1.5px solid rgba(255,255,255,0.3);border-radius:var(--radius-sm);padding:11px 20px;font-size:14px;font-family:'Source Sans 3',sans-serif;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s;text-align:center}
+.btn-cta-s:hover{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.07)}
+.btn-secondary-result{background:white;border:1.5px solid var(--forest);color:var(--forest);border-radius:var(--radius-sm);padding:11px 20px;font-size:14px;font-family:'Source Sans 3',sans-serif;font-weight:600;cursor:pointer;margin-bottom:1rem;width:100%;transition:background .15s}
+.btn-secondary-result:hover{background:#EBF5EB}
+
+/* ── AI loading ── */
+.ai-loading{text-align:center;padding:4rem 1rem}
+.ai-loading p{font-size:15px;color:var(--ink-mid);margin-top:1rem}
+.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--forest);margin:0 4px;animation:pop 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes pop{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+.err-msg{font-size:12px;color:#DC2626;margin-top:5px;display:none}
+
+/* ── Upgraded info icon (SVG-based) ── */
+.info-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;cursor:pointer;flex-shrink:0;transition:opacity .15s;user-select:none;vertical-align:middle;opacity:0.7}
+.info-icon:hover,.info-icon:focus{opacity:1;outline:2px solid var(--forest);outline-offset:2px;border-radius:50%}
+.info-icon svg{display:block;width:16px;height:16px}
+
+/* ── Card image pop-out preview ── */
+.oc-preview{position:fixed;z-index:9999;pointer-events:none;opacity:0;transition:opacity .18s ease;border-radius:10px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.22),0 2px 8px rgba(0,0,0,0.12);width:290px;height:145px;background-size:cover;background-position:center;background-color:var(--sand)}
+.oc-preview.visible{opacity:1}
+@media(max-width:700px){.oc-preview{display:none}}
+
+/* ── Site costs section ── */
+.site-costs-card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.site-costs-eyebrow{font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-lt);margin-bottom:4px}
+.site-costs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:var(--forest);margin-bottom:4px}
+.site-costs-subtitle{font-size:12px;font-weight:700;color:#991B1B;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+.site-costs-intro{font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.site-cost-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;padding:7px 0;border-bottom:1px solid var(--border)}
+.site-cost-row:last-of-type{border-bottom:none}
+.site-cost-lbl{color:var(--ink);font-weight:500}
+.site-cost-range{color:var(--ink-lt);font-size:12px;text-align:right}
+.site-costs-footer{font-size:11px;color:var(--ink-lt);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);line-height:1.6}
+
+/* ── Planning range toggle ── */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:1rem;box-shadow:var(--shadow);gap:12px}
+.toggle-label{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4}
+.toggle-switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--sand);border-radius:24px;transition:background .2s}
+.toggle-slider:before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:white;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.toggle-switch input:checked + .toggle-slider{background:var(--forest)}
+.toggle-switch input:checked + .toggle-slider:before{transform:translateX(20px)}
+.planning-range-box{background:var(--offwhite);border:1px dashed var(--border-md);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:1rem;display:none}
+.planning-range-box.visible{display:block}
+.planning-range-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink-lt);margin-bottom:6px}
+.planning-range-value{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:var(--forest);margin-bottom:4px}
+.planning-range-note{font-size:11px;color:var(--ink-lt);line-height:1.55}
+
+/* ── Drafting result callout ── */
+.drafting-result-box{background:var(--gold-lt);border:1px solid #FCD34D;border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.drafting-result-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:#92400E;margin-bottom:6px}
+.drafting-result-box p{font-size:13px;color:#78350F;line-height:1.6}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .main{padding:1.5rem 1rem 3rem}
+  .step-title{font-size:26px}
+  .og,.og2,.og3,.priority-grid{grid-template-columns:1fr 1fr}
+  .cg{grid-template-columns:1fr}
+  .rh-range{font-size:32px}
+  .site-header{padding:0 1rem}
+  .prog-wrap{padding:0 1rem}
+  .gauge-wrap{padding:10px 14px;margin-bottom:1rem}
+  .gauge-sub{display:none}
+  .top-gauge-wrap{top:60px}
+  .gauge-visible .prog-wrap{top:124px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img class="logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAsYklEQVR42u19d3xVx5X/mZnb73tPFSSQ6IheTO/FptpgQ8AhtnFLvMk6ySa7KZvkl2ziZDeJncTZ2Ou4xY4dJ65gxxgbbKoRRZjeBAgBQjRJCJWnV26fmd8fIz1kUQw2CFzuR39czZs7d+77njltzjkXDZveC744rvyBv4DgC6C/APqL49IP6dM1XYQQxhgAGGOc8y+AvjL4cnA8x3FsANA0XVM0QJ8axK91oDHGCCHf9+IJCyHUoX2nSeOmAcCqdcuOVxzlnBu6IcsK55wxdk3TyrWp3mGMEcJB4NuORSltm507YvDoqRNnjBg0OhyKAEA8Edu0o2j5miWbthdV11QRQnTNkCSZc3ZtIn5tAS1YBGPMdizP89Ij6df1Gzplwk1jh0/IadPunJecOl25fnPhisKlO4u3RmNRRVF0zRCDXFMs5ZoAWuDLOXdcx3FsXTf6FPS7Yey0iaMnd+tc0Lznycrjm3YUAcCIwaPzcjs0/+lw+cE1RStXr1+272CxbVuapmuqhhC6RhC/mkAjhDDCgMDzXMu2CJG6duo+YdQNk8ZOH9BnkNAuAMAP/INlBzZtX79hy9r9pcV10VoAyEzP6tOj3+hh40cOHlvQtackyaIzY2z3/h2r1i1b+8GqsqOHgiDQdUNVVODA+NVE/OoALURcEASWnWSc5+XkjRw6bsr4G4cPGq1ruugTT8SKS3YVbV27aXvR4fKDSSshSbKu6ZIkAUAQ+LbjBIFvGqFunQtGDB4zeti4fj0HCg4OALZjb9mxccXadzduXVdx6gRCSNcNWZKvlthsVaAxwghjSgPbsXzfz8zIGtJ/+JQJN40beX1GWmaK527fs2XDlrXbd28+XnHM9z1VUVVVI4TwpkOsBnFQSl3XcT1XkZX89h0HDxg+Zuj4QQOG5Tbx9GhD/bpN7y8vXLpt9+a6+hpZlnXNIETijDHOPlNAN7Jgxm3Xdl3HNEP9eg2cMu7GG8ZNa5+T18RhSzdtLyrauq54/87q2lOcc03TVUVFCHHGL4yIWB+cc9dzHcdGCLXJzhnQ67pRw8aPGDQ6xeUrT51cufa9Feve3VuyO2klVFXTVR3hVmLiVxDoJhEHrufYtiXLSkHXnpPGTJ1+wy2ph99RvHXD5sJN2zeUlpU0xKKEEE3TFUn5eJZIyq7xA892bEppWiS9R7feIwePGTNs/HX9hopuh8pL3121ePWG5YeOlPq+p+uGqmjoCts+VwRoQWKe71lWEgA65HWaMGrSzVPmDOgzCAA8z/1g24bCD1Zt3bXp6Ikyx3FkWdE0TSIS58Avh8hCCCGEEYIgCBzX8X1P0/RO+V2GDhwxfuQNI4eMVRUVAHbt2/7O8jcLN646XnEUEDJ0Q7lits/lBLq5iPMDPyc7d/Sw8bOm3Tp62HgAiMbq136wurBo1a6926pOVwY00BRNVTWh2F05ASVmxRhzXcfxHIKl3LbtBvYZPGH0pAkjb0hPywSADVsKFy97o2jL2lM1VbIkG7opSdLlndVlADplZVh20nGd9EjG8EGjbp46Z+LoKZqqnaw8vnrD8jVFK/eVFtc31GGENE1XZAUhxBjnrSmOEMYYcc4933Mcm3GWkZbZp6D/hNGTJo2dlteug+s67xetfHv5G5t3bIzG6jVVM3Tzctk+Hx/olJVh25ZlW4ZhXtdvyMzJsyeOnpKZnlV6eP/Kde+t/WD1ofJSy0rKsqxpuizJV12fba6/+4HvOLbv+4ZudO/Sc8KoSZPGTe/RtVd9Q+37G1YsWbloR/E2y0oauqHrxie0fS4ZaDFLDtxxHctKKorap0e/qRNnTBw1OTMjs/Rwyap1y9ZvKTx24kgQBKqqaWdpZteUxZ/SER3XcV1HkqRO+V3GDJswady0gq694qN1a4pWLi9csq90j+d5hmFqqoYAfQxauQSgMcYAyPNcy04SQrp1LpgwavLY4RMz0zMPlR9cU7Ri0/aiylMnAYGhGaqqCZXrGneqtdQRGXc9x3IsAGjXNm/E4NETR0/u1qmgLlq7fnNh4cZVZUcPUkoN3VQUFeASnu6jgRbi2/d927EQQvntOg4fNGrYdSMz0rKOnjxStGXdjuItNXWnJSIZuqnIyqfIR3xhHdHzPctOBjTIzmwzqN/QUUPHdszrWt9Qu3XnB5t3bjxZeZxzrmuGLMtCWfqYQCOEABClgeu5ALxNVtu+PQf27zUwLZJecerkjj1b9pUWN8SjiqwIGX0tMN8rxMqFHuX5Xlo4vXePfoP7D22fkx+N1ReX7Cou2V1TVw2AVEUlRAI4L3s8B9CCBwU04IyFQ5HOHboWdOkZCafX1FXvP7i37NihpJVQFVXXDMF8Py3M4ZMzFkqp7Viu54aMUNdOBb0K+mRnto3FogePHCg/XhZPxBDCkiQJGfYRQAuRJctyVkZ2u5y8cCiStBInKo5VVJ1wXEdRVE3VMMatrJldS2SOMUaMMce1Pc/TVL19bl6H9p1Mw4wlYpWnTtbW1/i+L2TshYCWiBQORUJmmHMWjUWjDXWe78mSoigKRvgzxhw+OWNhnHme5weeIivpaZnpkXRAOJGMJRLxgAYXBFqSAcDznIBSgokkSUJ5+ALfC+uInPMgCCijEiGKogJAEHwI6JIds77vAQDBEiHStan8XmtHCiJCiFAKfN9v0ibOD7T4mcPZ3PxKuKfPyN+mScPZrxVjQACMA+eAETCemiogaDlCC8GMUONd2LlGvhKgnw3xuYFuzSPp8UZceCPKioRU5QwiGAHnELc5Y2CoSMJgeVyVEQJAAG7AvQBQ0+XAASEwNCTeDWPAATwfXJcDgKEhSYKruDivJtDju6qmjijmiADHnGhwvIqWHGGK3IhywuEAcMcYrVuu9NQKK+Hwfh2l8moaUPAZ754ld8giFBgiwAlgiTsB31FCAcByuCwhiUDHHDR2oGJ5fMOuoC7KryLWVxPomiRzGQLMAQPHgF3u+yBQ9ilYLhvaRfnONHNETxkkGN1D3nnUn9hXmflg1PU4xsijPOlxjjhQAAyIci/gBIPjQe9O5Hu36VnpkJuFwmkY0uHxvziPvepmRBClnzOgOUBxlT+pu2bowBAHiTOE8grANGHHfpqbjr8+M/LlUTrIwF3GfeiYQzp2kAKbDe4qrdnrGwQOnPY1CXXPkQLOkcQZ5loGZGWgfYfYsz8JhdMQMBZQnohzg0BWGkII4HPIOhBA/3ZyvUdrPY4wcARY5vtO8KoaLkno4a+kDegsl1X5CCFCABBw4BRAV+GR+8J3PxrbVuZ3y5IkCcrqfIQBECDCaR3sLaP/c58RCoOVYFgChECWgAV8zbaA4KuI81VlHZkGDumIYQ6EcwxE45SxqhoOAG3D+KV11m/eiWeFMGUACDCA5fMe7aRXf5hmqBBQnqmTztkkQBwRDoRjBVzKig+DriAkARJaDQIOwCkkks2UnM8b0GvLXMbOqA2cgSwjTQE3AMoBEPgUfAocGtU7L4CAAgAEDBSC9ld7OysBAwAHxoExIAgwgsLd/sjrSLqJHJ8zBkYIVdWw2hiTJPQ51TpCCjqfHi0UOIQAY4hZPKA8rGOCQWioGAHGoBAUUPACjgBUGRQNyQTiFvc88Fw4EmUd2yOiofo4/9NLbvlJlh5GlH0ugU6ZHufmnQgQAj+AL4/UOuSQJVvdfccDsfz9AOoSXM1AA7uQYT2l/l2kjm1xWhhkGXmUZ+cTu46erOHJclZUHCxc4ZdVsNwsFNDPK+s4j+sACE6dIM75nGFa/0Ha3qPB7qO+RIAxaJOGfjDLmH+D2iaHBA47UkXLqmhNKbM9LstI2xXkt0UFHUk4BNkZKCOC31zt7ThANRVpKnzu1LsWGogQXJSB6/O423hSn2SegmoTzIvRugSLJlnc5r7Pf3l7CBMoLPbeW2gVlweno8zxgfHGlYExyATSQqhXJzJ5uHTzBPnLN8vvvh88+qJztJKlh5EwGlv7Ga9u2C4W/IGC5XHKeEjD+emkW1vyi1lhn/IDpwJFgoGdZTUNHz7qVcV4xOD9u8nRBPvjW8l3t/m1MYYRmBoyNUQISu2gcQ4BBdfnng/Z6WjODcp35iuA4ZePO4tW+eEQEn0+F0ALbmv73PF5lomHdlYm9VRHdlNzMjFgXtPA6i2W8FjUZlGLewEPGRAxcFgHXUPZaTgrDQPwg1V07T7v/V3+3nJqu9zQkCo3+o8QavzzfYhbvENb9F/3axOnSM//zf3jC56hIYRaFeurALTwqCU97lPeN1e+dZAxo58eTsM10WBTubepzCs55VfHWMxmtg+M8UaHIucAIBFkKCjNRPlZpG8nMqq3PKSHpEfg6An2xnr37Y1eRS0zNaQqZ3ixYPq2C67HvzNf+eY3tNcWuP/zpGvq6LMMNEHgUrA8NrC9fP+Y8PV9ddel7xTbS/Y6eyr8mM0wQjIBmSCCGxnLh/2QwDgEFHzKvQAwQHYaGt5T+tJYdexg2fP4yyudfyz3Tp5mERMJH17K1woAtVH+za8o3/+u+n9PuE8v8MImarX9zlaOj4a4y3NC+Ntjw3OHmNE4fXZT4u1iuypGZYJ0GUnkjDbNL7gmhJYNAF4Atss5QEEeuXOyOm+K4gXw2Ov2y8s9L+AhAzUnbYzhdB3/3x9pXTvgL3/PSgu3HtAkr3t2q6FsB3xSd+2Z27IHtpcfK4z/ZEl0wxEXAIU0pBB0MRA390mJzgSDriBNQbUNfPk2/92NXnYavmeeev1AeV8ZPVLBdO1Di0KR0da91DDwvkOtar20HtAIge3z307LqLbYva/Urih1JIxCKmrcPfkkjkAOnIMsgaGh+jgsKfJ27wumjVLunasmE3zzXipLKOVRIhg8D/Ydphi1qpLXekBzAIWgw3XBXzfFG1yeruEPGYeXY3zOQSagq+jgCfZWoZeThr52j9Muggu3BgxAIo1qBsZXwWxpPaDFcbyBygQpBFF+pV4n56CryA9g6QbfaeD33aX17YRXbAz8AFI7LAh91oFWCOJX3v/OOWAMmorW76QnjrH75qsDuknvrfcZg6vllW5toFvzITmHkIG2l9Dycva1+UqP9vjttT7BCOPPAdCt7yAMGWhnKa2tZvd+VW2jwcpNgSoj/gXQVwJr00Bb91IlgBnT5CPH2KGjTFXQ58XX0fqHF4Cpg0TAsq+CMJTgc3OoMrguuE3m+BdAX0HZSMhVC6D5fBWvuiY2Z0VQuzinzSwnQkijVGmWmZLqLCL+W/wLABgTdCbw8ENR1QQTsRubam9K5gYRXgkIWozW4sIW7amKVnCeolZnT+987c1agDEKTZHnzVvOci2cuTs9v8UppXonrYQfBAAcIRwyQyJUk3MebaoXEzc0XVQvQgjZjuV6IsAXh8ywZSX9wBdvxdBNhFAiGUvd1TRCIglDDNgQj4pzXTdkIgMCy7Y83yWYYEwQQpyxgAacc0VRDd1IRQ9HY/WNk5YkQzdToZsikUkMbuimLMvNsUYIWXZShNKK6aXaE8kEpUHjgJoJCFr0RAgKre15ric9MYap1gVgAAcTGgYAA7AAB8xgALDlUBmGbUeMcAi7EuWugCwCYQ4AE4aPIFBQNAFUGQTgKM0UWAAeRoN0OdJ4BeDqoOAB8MNAqtA2VqzMgzjNRYVMsFuMpAtTiHAAJBwOhBGpCA2gAACAQAHBQhKcAFBl47QoA2ABDqQIEBQSAoAABeAsIkGA1QEMYhAuQpB2AINBdCQBgoRoAgJFB5Ik" alt="Windy Hill Construction">
+  <div class="header-right">
+    <div class="header-phone">Questions? <a href="tel:9025550100">(902) 555-0100</a></div>
+    <div class="header-tagline">Prince Edward Island</div>
+  </div>
+</header>
+
+<div class="top-gauge-wrap" id="gauge-wrap" style="display:none">
+  <div class="main" style="padding-top:0;padding-bottom:0;max-width:740px;margin:0 auto">
+    <div class="gauge-inner">
+      <div class="gauge-top">
+        <span class="gauge-label">Tracking against your budget</span>
+        <span class="gauge-status-text ok" id="gauge-status-text">—</span>
+      </div>
+      <div class="gauge-track"><div class="gauge-fill ok" id="gauge-fill" style="width:0%"></div></div>
+      <div class="gauge-sub" id="gauge-sub"></div>
+    </div>
+  </div>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="prog-label" id="prog-label">START</div>
+</div>
+
+<main class="main">
+
+  <!-- S1: Project type — home or garage only -->
+  <div class="step active" id="s1">
+    <div class="hero-intro">
+      <h1>Let's understand your project before we talk numbers.</h1>
+      <p>These questions help us give you a realistic picture of what your build will cost on PEI — based on how homes are actually built here, not national averages. This shapes the conversation before we ever meet.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">Custom home builds</span>
+        <span class="hero-badge">In-house draftsman</span>
+        <span class="hero-badge">PEI-based &amp; owner-operated</span>
+      </div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:1rem;margin-bottom:0;line-height:1.5">Most people who complete this are planning to build within the next 12–24 months.</p>
+    </div>
+    <div class="step-eyebrow">Step 1 of 9</div>
+    <div class="step-title">What are you building?</div>
+    <div class="step-sub">Your project type shapes every question that follows.</div>
+    <div id="s1-err" class="val-error">Please select a project type to continue.</div>
+    <div style="display:flex;gap:10px;justify-content:center;max-width:460px" id="s1-grid">
+      <div class="oc" id="t_home" style="flex:1;max-width:210px" onclick="selectType('home',this)"><div class="oc-lb">New custom home</div><div class="oc-sl">Full build from the ground up</div></div>
+      <div class="oc" id="t_garage" style="flex:1;max-width:210px" onclick="selectType('garage',this)"><div class="oc-lb">Garage or shop</div><div class="oc-sl">Detached structure</div></div>
+    </div>
+    <div id="s1-selection-feedback" style="min-height:22px;margin-top:8px;font-size:13px;color:var(--forest);font-weight:500;transition:opacity .2s;opacity:0"></div>
+    <div class="nav"><button class="btn-next" onclick="validateAndGo('s1','s2',()=>D.type)">Next →</button></div>
+  </div>
+
+  <!-- S2: Budget -->
+  <div class="step" id="s2">
+    <div class="step-eyebrow">Step 2 of 9</div>
+    <div class="step-title">Where does your budget sit?</div>
+    <div class="step-sub">This shapes the options we show you. All figures are Canadian dollars before HST.<br><span style="font-size:13px;color:var(--ink-lt)">Don’t worry — we’ll still show options even if you’re unsure.</span></div>
+    <div id="s2-err" class="val-error">Please select a budget range to continue.</div>
+    <div class="og" id="budget-grid"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('s1')">← Back</button><button class="btn-next" onclick="validateAndGo('s2','sai',()=>D.budgetKey,runAI)">Next →</button></div>
+  </div>
+
+  <!-- Personalising -->
+  <div class="step" id="sai">
+    <div class="ai-loading">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <p id="ai-msg">Dialing in realistic build ranges for your project…</p>
+    </div>
+  </div>
+
+  <!-- S3: Process stage + plans status (combined) -->
+  <div class="step" id="s3">
+    <div class="step-eyebrow">Step 3 of 9</div>
+    <div class="step-title">Where are you in the process?</div>
+    <div class="step-sub">Both questions help us understand how to be most useful to you right now.</div>
+
+    <div class="shd-plain">Where are you in the planning process?</div>
+    <div id="s3-ps-err" class="val-error">Please select one to continue.</div>
+    <div class="og2" id="s3-ps-grid">
+      <div class="oc" id="ps_explore"><div class="oc-lb">Early exploration</div><div class="oc-sl">Getting a sense of what's possible and what it costs</div></div>
+      <div class="oc" id="ps_serious"><div class="oc-lb">Researching seriously</div><div class="oc-sl">Comparing options, narrowing down decisions</div></div>
+      <div class="oc" id="ps_ready"><div class="oc-lb">Ready to move</div><div class="oc-sl">Have land, have direction — looking to start</div></div>
+      <div class="oc" id="ps_designer"><div class="oc-lb">Working with a designer</div><div class="oc-sl">Have or are developing plans already</div></div>
+    </div>
+
+    <p style="font-size:13px;color:var(--ink-lt);margin-top:2.25rem;margin-bottom:0.75rem;line-height:1.5">Next — let’s look at your plans.</p>
+    <div class="shd-plain">Do you have plans or drawings?</div>
+    <div id="s3-pl-err" class="val-error">Please select one to continue.</div>
+    <div class="og2" id="s3-pl-grid">
+      <div class="oc" id="pl_none"><div class="oc-lb">No plans yet</div><div class="oc-sl">Starting from an idea or rough concept</div></div>
+      <div class="oc" id="pl_sketches"><div class="oc-lb">Rough sketches</div><div class="oc-sl">Have a general layout in mind</div></div>
+      <div class="oc" id="pl_working"><div class="oc-lb">Working with a designer</div><div class="oc-sl">Plans in progress</div></div>
+      <div class="oc" id="pl_full"><div class="oc-lb">Have full drawings</div><div class="oc-sl">Complete set of plans ready</div></div>
+    </div>
+
+    <!-- Conditional context: no plans / sketches → show drafting info -->
+    <div id="s3-drafting-info" style="display:none">
+      <p style="font-size:14px;color:var(--ink-mid);margin-top:1rem;margin-bottom:0.75rem;line-height:1.6">Most clients start here if they don’t already have plans.</p>
+      <div class="draft-info-card">
+        <div class="draft-info-title">Windy Hill has an in-house draftsman</div>
+        <div class="draft-phase-row">
+          <div>
+            <div class="draft-phase-name">Concept design</div>
+            <div class="draft-phase-desc">Floor plan layout, elevations, preliminary scope</div>
+          </div>
+          <div style="text-align:right">
+            <div class="draft-phase-fee">$2,500 – $4,000</div>
+            <div class="draft-phase-tag">Paid to begin</div>
+          </div>
+        </div>
+        <div class="draft-phase-row">
+          <div>
+            <div class="draft-phase-name">Design development</div>
+            <div class="draft-phase-desc">Refined drawings, specifications, material decisions</div>
+          </div>
+          <div style="text-align:right">
+            <div class="draft-phase-fee">$4,000 – $8,000</div>
+          </div>
+        </div>
+        <div class="draft-phase-row">
+          <div>
+            <div class="draft-phase-name">Construction drawings</div>
+            <div class="draft-phase-desc">Permit-ready drawings, full structural and mechanical</div>
+          </div>
+          <div style="text-align:right">
+            <div class="draft-phase-fee">$4,000 – $8,000</div>
+            <div class="draft-phase-tag">Credited to build</div>
+          </div>
+        </div>
+        <div class="draft-credit-note">The concept design fee ($2,500–$4,000) is paid to start the process, regardless of what happens next. If you move forward and build with Windy Hill, the construction drawings fee is credited in full toward your build contract.</div>
+      </div>
+    </div>
+
+    <div id="s3-dh-section">
+      <div class="shd-plain" style="margin-top:2rem">Would you like Windy Hill to help with your plans?</div>
+      <div id="s3-dh-err" class="val-error">Please select one to continue.</div>
+      <div class="og2" id="s3-dh-grid">
+        <div class="oc" id="dh_yes"><div class="oc-lb">Yes — handle drafting</div><div class="oc-sl">I'd like Windy Hill to draw my plans</div></div>
+        <div class="oc" id="dh_maybe"><div class="oc-lb">Maybe — let's discuss</div><div class="oc-sl">Open to it, want to learn more</div></div>
+        <div class="oc" id="dh_no"><div class="oc-lb">No — I have plans</div><div class="oc-sl">Already have a designer or full drawings</div></div>
+      </div>
+    </div>
+
+    <div class="nav"><button class="btn-back" onclick="goTo('s2')">← Back</button><button class="btn-next" onclick="validateS3AndContinue()">Next →</button></div>
+  </div>
+
+  <!-- S4: Site & location -->
+  <div class="step" id="s4">
+    <div class="step-eyebrow">Step 4 of 9</div>
+    <div class="step-title">Site &amp; location</div>
+    <div class="step-sub">Site conditions are often what surprise people most. Understanding this early keeps the estimate grounded.</div>
+
+    <div class="shd-plain">Land status</div>
+    <div id="s4-land-err" class="val-error">Please select your land status to continue.</div>
+    <div class="og2" id="s4-land-grid">
+      <div class="oc" id="land_own"><div class="oc-lb">Own the land</div><div class="oc-sl">Lot is secured</div></div>
+      <div class="oc" id="land_looking"><div class="oc-lb">Still looking</div><div class="oc-sl">Have a general idea of location</div></div>
+      <div class="oc" id="land_identified"><div class="oc-lb">Identified a property</div><div class="oc-sl">Not purchased yet</div></div>
+      <div class="oc" id="land_notyet"><div class="oc-lb">Not started yet</div><div class="oc-sl">No specific property in mind</div></div>
+    </div>
+
+    <div class="shd-plain" style="margin-top:1.5rem">Nearest community on PEI <span style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-lt)">(optional)</span></div>
+    <div class="ir" style="margin-bottom:0">
+      <select id="region-select" onchange="D.region=this.value">
+        <option value="">— Select community —</option>
+        <optgroup label="Queens County">
+          <option value="charlottetown">Charlottetown</option>
+          <option value="cornwall">Cornwall</option>
+          <option value="stratford">Stratford</option>
+          <option value="hunter-river">Hunter River</option>
+          <option value="rural-queens">Other Rural Queens Co.</option>
+        </optgroup>
+        <optgroup label="Prince County">
+          <option value="summerside">Summerside</option>
+          <option value="kensington">Kensington</option>
+          <option value="o-leary">O'Leary</option>
+          <option value="alberton">Alberton</option>
+          <option value="rural-prince">Other Rural Prince Co.</option>
+        </optgroup>
+        <optgroup label="Kings County">
+          <option value="montague">Montague</option>
+          <option value="souris">Souris</option>
+          <option value="murray-river">Murray River</option>
+          <option value="rural-kings">Other Rural Kings Co.</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Home-specific site questions -->
+    <div id="s4-home-section">
+      <div class="shd">
+        Lot servicing
+        <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">We want to understand what already exists at the property: municipal services at the road, nearby power, whether a well and septic are needed, and whether clearing or a driveway entrance is required. These are owner-arranged costs shown separately from your build price.</span></span>
+      </div>
+      <div id="s4-services-err" class="val-error">Please select lot servicing to continue.</div>
+      <div class="og2">
+        <div class="oc" id="sv_full"><div class="oc-lb">Fully serviced lot</div><div class="oc-sl">Municipal water/sewer and power available at or near the road</div></div>
+        <div class="oc" id="sv_power"><div class="oc-lb">Power nearby, needs well/septic</div><div class="oc-sl">Power is close, but the property will need a well and septic system</div></div>
+        <div class="oc" id="sv_raw"><div class="oc-lb">Raw land / unserviced</div><div class="oc-sl">No confirmed services yet — may need power extension, well, septic, driveway, and clearing</div></div>
+        <div class="oc" id="sv_unsure"><div class="oc-lb">Not sure yet</div><div class="oc-sl">Still confirming what services exist on the property</div></div>
+      </div>
+      <div class="shd">
+        Site condition
+        <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Clearing, grading, and access all factor into site prep cost before the first footing is poured. Rock, significant fill, or poor road access can add meaningfully to your total project cost.</span></span>
+      </div>
+      <div id="s4-site-err" class="val-error">Please select site condition to continue.</div>
+      <div class="og2">
+        <div class="oc" id="si_easy"><div class="oc-lb">Easy / mostly ready</div><div class="oc-sl">Clear access, minimal clearing or grading expected</div></div>
+        <div class="oc" id="si_mod"><div class="oc-lb">Some prep required</div><div class="oc-sl">Some clearing, driveway work, or grading may be needed</div></div>
+        <div class="oc" id="si_hard"><div class="oc-lb">Significant prep likely</div><div class="oc-sl">Treed lot, difficult access, fill, slope, or major clearing expected</div></div>
+        <div class="oc" id="si_unknown"><div class="oc-lb">Unknown</div><div class="oc-sl">Site conditions have not been confirmed yet</div></div>
+      </div>
+    </div>
+
+    <div class="nav"><button class="btn-back" onclick="goTo('s3')">← Back</button><button class="btn-next" id="s4-next-btn" onclick="validateS4AndContinue()">Next →</button></div>
+  </div>
+
+  <!-- ══ HOME PATH ══ -->
+  <div class="step" id="nh_size">
+    <div id="nh-context-box"></div>
+    <div class="step-eyebrow">Step 5 of 9</div>
+    <div class="step-title">Home size &amp; layout</div>
+    <div class="step-sub">Above-grade finished area only. Garage and basement are handled separately.</div>
+    <div class="sl-wrap">
+      <div class="sl-row">
+        <label>Main floor sq ft</label>
+        <input type="range" min="600" max="4000" step="50" value="1400" id="sl_sqft" oninput="D.sqft=parseInt(this.value);slUpd('sqft',parseInt(this.value).toLocaleString()+' sq ft');updSizeConstraints();updTracker()">
+        <span class="sl-val" id="sl_sqft_o">1,400 sq ft</span>
+      </div>
+      <div class="sl-row">
+        <label>Storeys</label>
+        <input type="range" min="1" max="2" step="0.5" value="1" id="sl_st" oninput="D.storeys=parseFloat(this.value);slUpd('st',parseFloat(this.value)===1.5?'1.5 storey (cape)':this.value+' storey');updSizeConstraints();updTracker()">
+        <span class="sl-val" id="sl_st_o">1 storey</span>
+      </div>
+      <div class="sl-row">
+        <label>Bedrooms</label>
+        <input type="range" min="1" max="6" step="1" value="3" id="sl_beds" oninput="D.beds=parseInt(this.value);slUpd('beds',this.value+' bed');updTracker()">
+        <span class="sl-val" id="sl_beds_o">3 bed</span>
+      </div>
+      <div class="sl-row">
+        <label>Bathrooms</label>
+        <input type="range" min="1" max="5" step="0.5" value="2" id="sl_baths" oninput="D.baths=parseFloat(this.value);slUpd('baths',this.value+' bath');updTracker()">
+        <span class="sl-val" id="sl_baths_o">2 bath</span>
+      </div>
+      <div class="sl-row">
+        <label>
+          Ceiling height
+          <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">8' is standard. 9' is a noticeable upgrade that creates a more open feel and increases wall material and labour. 10' is a premium ceiling height with greater impact on framing, drywall, finishes, and mechanical planning.</span></span>
+        </label>
+        <input type="range" min="8" max="10" step="1" value="8" id="sl_ceil" oninput="updCeilHeight(parseInt(this.value))">
+        <span class="sl-val" id="sl_ceil_o">8' — standard</span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--ink-lt);margin-top:-0.5rem;margin-bottom:1.5rem;line-height:1.5">Bedroom and bathroom limits adjust based on the size of the home so the estimate stays realistic.</p>
+
+    <div class="shd">
+      Basement
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Choosing a finished or unfinished basement here automatically sets your foundation to a full poured basement. You can still upgrade to ICF on the next step.</span></span>
+    </div>
+    <div id="nh-size-basement-err" class="val-error">Please select a basement option to continue.</div>
+    <div class="og2">
+      <div class="oc" id="bsmt_none" onclick="selectBasement('bsmt_none')"><div class="oc-lb">No basement</div><div class="oc-sl">Slab or crawl space — selected on the foundation step</div></div>
+      <div class="oc" id="bsmt_unfinished" onclick="selectBasement('bsmt_unfinished')"><div class="oc-lb">Unfinished basement</div><div class="oc-sl">Full lower level, bare concrete — storage and mechanicals only</div></div>
+      <div class="oc" id="bsmt_finished" onclick="selectBasement('bsmt_finished')"><div class="oc-lb">Finished basement</div><div class="oc-sl">Full lower level, drywalled and liveable — adds meaningful square footage to the build</div></div>
+    </div>
+    <div id="bsmt-finish-section" style="display:none;margin-top:0.75rem">
+      <div class="shd">Basement finish level</div>
+      <div class="og">
+        <div class="oc" id="bsmt_fin_basic" onclick="D.basementFinish='basic';document.querySelectorAll('#bsmt_fin_basic,#bsmt_fin_mid,#bsmt_fin_full').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Basic</div><div class="oc-sl">Drywall, paint, carpet — functional living space</div></div>
+        <div class="oc" id="bsmt_fin_mid" onclick="D.basementFinish='mid';document.querySelectorAll('#bsmt_fin_basic,#bsmt_fin_mid,#bsmt_fin_full').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Mid-range</div><div class="oc-sl">Rec room, bathroom rough-in, proper egress windows</div></div>
+        <div class="oc" id="bsmt_fin_full" onclick="D.basementFinish='full';document.querySelectorAll('#bsmt_fin_basic,#bsmt_fin_mid,#bsmt_fin_full').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Full fit-out</div><div class="oc-sl">Bedroom(s), full bath, wet bar or kitchenette</div></div>
+      </div>
+    </div>
+
+    <div class="nav"><button class="btn-back" onclick="goTo('s4')">← Back</button><button class="btn-next" onclick="validateSizeAndContinue()">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_found">
+    <div class="step-eyebrow">Step 6 of 9</div>
+    <div class="step-title">Foundation &amp; basement</div>
+    <div class="step-sub">One of the largest single cost decisions in the build. Options are filtered to your budget range.</div>
+    <div id="nh-found-err" class="val-error">Please select a foundation type to continue.</div>
+    <div class="og2" id="grid_foundation"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_size')">← Back</button><button class="btn-next" onclick="validateAndGo('nh_found','nh_walls',()=>D.foundation)">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_walls">
+    <div class="step-eyebrow">Step 6 of 9</div>
+    <div class="step-title">Above-grade wall system</div>
+    <div class="step-sub">Affects build cost and long-term heating bills. More insulation now means lower operating costs for decades — especially relevant on PEI.</div>
+    <div id="nh-walls-err" class="val-error">Please select a wall system to continue.</div>
+    <div class="og2" id="grid_walls"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_found')">← Back</button><button class="btn-next" onclick="validateAndGo('nh_walls','nh_roof',()=>D.walls)">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_roof">
+    <div class="step-eyebrow">Exterior package</div>
+    <div class="step-title">Exterior package</div>
+    <div class="step-sub">All exterior decisions in one place — roof, siding, and windows together shape your curb appeal and build cost.</div>
+    <div id="nh-roof-err" class="val-error">Please make a selection in each section to continue.</div>
+
+    <div class="shd">
+      Roof material
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Architectural shingles are the most common choice on PEI. Exposed fastener metal is a durable upgrade. Standing seam metal has no exposed fasteners — the most durable and weather-resistant option.</span></span>
+    </div>
+    <div class="og" id="grid_roof"></div>
+
+    <div class="shd">
+      Roof complexity
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Valleys, dormers, and multiple pitches all add to framing labour and material waste. A simple gable is the most cost-effective roofline.</span></span>
+    </div>
+    <div class="og" id="grid_roofcomplex"></div>
+
+    <div class="shd">
+      Roof pitch
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Steeper pitches require more material and taller staging for safe installation. They shed snow more effectively — a real consideration on PEI.</span></span>
+    </div>
+    <div class="og" id="grid_roofpitch"></div>
+
+    <div class="shd">
+      Siding
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Siding is priced per finished square foot of living area. Vinyl is the most economical. Engineered wood and board &amp; batten add material, detailing, and labour costs.</span></span>
+    </div>
+    <div class="og2" id="grid_siding"></div>
+
+    <div class="shd">
+      Window package
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Window cost scales with the size of openings and quality of units. More glass means more natural light and a stronger visual impact — and a higher material and install cost.</span></span>
+    </div>
+    <div class="og" id="grid_windows"></div>
+
+    <div class="shd">Window colour</div>
+    <div class="og">
+      <div class="oc" id="wc_standard"><div class="oc-lb">Standard white / tan</div><div class="oc-sl">Standard window allowance included</div></div>
+      <div class="oc" id="wc_black"><div class="oc-lb">Black exterior windows</div><div class="oc-sl">Adds approximately 30% to window cost — increasingly popular on PEI</div></div>
+    </div>
+
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_walls')">← Back</button><button class="btn-next" onclick="validateExteriorAndContinue()">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_hvac">
+    <div class="step-eyebrow">Step 7 of 9</div>
+    <div class="step-title">Heating, cooling &amp; electrical</div>
+    <div class="step-sub">Your heating choice and high-load items together determine your electrical service size — calculated automatically.</div>
+    <div id="nh-hvac-err" class="val-error">Please select a heating system to continue.</div>
+    <div class="shd">
+      Heating &amp; cooling system
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Heat pumps are increasingly common on PEI — they provide heating and cooling and may qualify for rebates. In-floor radiant is premium comfort but requires a separate system for cooling.</span></span>
+    </div>
+    <div class="og2" id="grid_hvac"></div>
+    <div class="shd">High-load electrical items</div>
+    <div class="cg">
+      <div class="ci"><input type="checkbox" id="el_ev" onchange="calcElec();updTracker()"><label for="el_ev">EV charger (Level 2)</label></div>
+      <div class="ci"><input type="checkbox" id="el_hottub" onchange="calcElec();updTracker()"><label for="el_hottub">Hot tub / spa rough-in</label></div>
+      <div class="ci"><input type="checkbox" id="el_pool" onchange="calcElec();updTracker()"><label for="el_pool">Pool or pool rough-in</label></div>
+      <div class="ci"><input type="checkbox" id="el_shop" onchange="calcElec();updTracker()"><label for="el_shop">Detached shop (own panel)</label></div>
+      <div class="ci"><input type="checkbox" id="el_solar" onchange="updTracker()"><label for="el_solar">Solar rough-in</label></div>
+      <div class="ci"><input type="checkbox" id="el_gen" onchange="updTracker()"><label for="el_gen">Generator transfer switch</label></div>
+    </div>
+    <div id="elec-badge-wrap" style="margin-bottom:.75rem"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_roof')">← Back</button><button class="btn-next" onclick="validateAndGo('nh_hvac','nh_garage',()=>D.hvac)">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_garage">
+    <div class="step-eyebrow">Step 7 of 9</div>
+    <div class="step-title">Garage</div>
+    <div class="step-sub">Garages are predictable structures — square footage gives us a reliable number.</div>
+    <div class="shd">Garage type</div>
+    <div id="nh-garage-err" class="val-error">Please select a garage type to continue.</div>
+    <div class="og">
+      <div class="oc has-img" id="gt_att"><div class="oc-img-wrap"><div class="oc-img" data-img="https://picsum.photos/seed/attachedgarage/300/150"></div></div><div class="oc-lb">Attached</div></div>
+      <div class="oc has-img" id="gt_det"><div class="oc-img-wrap"><div class="oc-img" data-img="https://picsum.photos/seed/detachedgarage/300/150"></div></div><div class="oc-lb">Detached</div></div>
+      <div class="oc has-img" id="gt_both"><div class="oc-img-wrap"><div class="oc-img" data-img="https://picsum.photos/seed/doublegarage/300/150"></div></div><div class="oc-lb">Both</div></div>
+      <div class="oc" id="gt_none"><div class="oc-lb">No garage</div></div>
+    </div>
+    <div id="garage-size-section">
+      <div class="shd">Size</div>
+      <div id="nh-garage-size-err" class="val-error">Please select a garage size to continue.</div>
+      <div class="og">
+        <div class="oc" id="gs_1"><div class="oc-lb">1 car</div><div class="oc-sl">~240 sq ft</div></div>
+        <div class="oc" id="gs_2"><div class="oc-lb">2 car standard</div><div class="oc-sl">~480 sq ft</div></div>
+        <div class="oc" id="gs_2xl"><div class="oc-lb">2 car oversized</div><div class="oc-sl">~576 sq ft</div></div>
+        <div class="oc" id="gs_3"><div class="oc-lb">3 car / shop</div><div class="oc-sl">~840 sq ft</div></div>
+      </div>
+      <div class="shd">Finish level</div>
+      <div id="nh-garage-finish-err" class="val-error">Please select a garage finish level to continue.</div>
+      <div class="og">
+        <div class="oc" id="gf_basic"><div class="oc-lb">Basic</div><div class="oc-sl">Insulated, drywalled, opener</div></div>
+        <div class="oc" id="gf_heated"><div class="oc-lb">Heated shop</div><div class="oc-sl">Heated, 200A panel, floor drain</div></div>
+      </div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_hvac')">← Back</button><button class="btn-next" onclick="validateGarageAndContinue()">Next →</button></div>
+  </div>
+
+  <!-- Finishes: split into sub-steps -->
+  <div class="step" id="nh_fin_a">
+    <div class="step-eyebrow">Step 8 of 9 · Kitchen</div>
+    <div class="step-title">Kitchen finishes</div>
+    <div class="step-sub">The kitchen is often where clients make their most personal choices — and where it shows most clearly in the finished home.</div>
+    <div id="nh-fin-a-simplified" class="simplified-note" style="display:none">At this budget range, keeping finishes practical typically delivers the best overall result. Standard and mid-range options are shown.</div>
+    <div class="shd">
+      Cabinets
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Stock cabinets are pre-built in standard sizes. Semi-custom allows more sizing flexibility. Custom millwork is built to spec in any configuration and any wood species.</span></span>
+    </div>
+    <div id="nh-fin-a-cab-err" class="val-error">Please select a cabinet option to continue.</div>
+    <div class="og" id="grid_cab"></div>
+    <div class="shd">
+      Countertops
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Quartz is the most popular choice — consistent colour, very durable, no sealing required. Granite is natural stone with unique character. Laminate is economical and practical.</span></span>
+    </div>
+    <div id="nh-fin-a-counter-err" class="val-error">Please select a countertop option to continue.</div>
+    <div class="og" id="grid_counter"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_garage')">← Back</button><button class="btn-next" onclick="validateFinAAndContinue()">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_fin_b">
+    <div class="step-eyebrow">Step 8 of 9 · Bathrooms</div>
+    <div class="step-title">Bathroom finishes</div>
+    <div class="step-sub">Bathrooms have a disproportionate impact on how a home feels. Tile work, fixture quality, and shower type are the main cost drivers.</div>
+    <div class="shd">
+      Fixtures &amp; tile
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Standard fixtures are functional and clean. Mid-range adds better faucets, taller tile work. High-end includes large-format tile, frameless glass, rainfall fixtures, and heated floors.</span></span>
+    </div>
+    <div id="nh-fin-b-bath-err" class="val-error">Please select a bathroom fixture level to continue.</div>
+    <div class="og" id="grid_bath"></div>
+    <div class="shd">
+      Shower type
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">A tub/shower combo is practical and standard. A walk-in tile shower is the most popular upgrade — especially for ensuite bathrooms. Having both adds flexibility.</span></span>
+    </div>
+    <div id="nh-fin-b-shower-err" class="val-error">Please select a shower type to continue.</div>
+    <div class="og">
+      <div class="oc" id="sh_combo"><div class="oc-lb">Tub/shower combo</div><div class="oc-sl">Standard configuration</div></div>
+      <div class="oc" id="sh_walkin"><div class="oc-lb">Walk-in tile shower</div><div class="oc-sl">Most popular upgrade</div></div>
+      <div class="oc" id="sh_both"><div class="oc-lb">Both</div><div class="oc-sl">Separate tub + walk-in</div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_fin_a')">← Back</button><button class="btn-next" onclick="validateFinBAndContinue()">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_fin_c">
+    <div class="step-eyebrow">Step 8 of 9 · Flooring</div>
+    <div class="step-title">Flooring</div>
+    <div class="step-sub">Flooring affects both budget and the overall warmth of the home. LVP has become very popular for its durability and realistic wood look.</div>
+    <div class="shd">
+      Main living areas
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">LVP (luxury vinyl plank) is waterproof and highly durable. Engineered hardwood is real wood on a stable core — better in humid spaces than solid. Solid hardwood is the premium choice for appearance and long-term refinishing.</span></span>
+    </div>
+    <div id="nh-fin-c-err" class="val-error">Please select a flooring type to continue.</div>
+    <div class="og" id="grid_floor"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_fin_b')">← Back</button><button class="btn-next" onclick="validateAndGo('nh-fin-c','nh_fin_d',()=>D.floor)">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_fin_d">
+    <div class="step-eyebrow">Step 8 of 9 · Trim &amp; doors</div>
+    <div class="step-title">Interior doors &amp; trim</div>
+    <div class="step-sub">Trim and door quality is one of the most underestimated ways a home feels polished or basic. Craftsman-style trim strongly influences the character of the space.</div>
+    <div class="shd">
+      Trim &amp; interior doors
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Standard is hollow-core doors with basic casing. Mid-range adds solid-core doors and craftsman-profile mouldings. Custom includes built-ins, coffered ceilings, wainscoting, and bespoke millwork.</span></span>
+    </div>
+    <div id="nh-fin-d-err" class="val-error">Please select a trim and door level to continue.</div>
+    <div class="og" id="grid_trim"></div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_fin_c')">← Back</button><button class="btn-next" onclick="validateAndGo('nh-fin-d','nh_vision',()=>D.trim)">Next →</button></div>
+  </div>
+
+  <!-- Vision priorities -->
+  <div class="step" id="nh_vision">
+    <div class="step-eyebrow">Step 8 of 9 · Priorities</div>
+    <div class="step-title">What matters most in this build?</div>
+    <div class="step-sub">Select up to 3. This helps us understand what to pay attention to — not just in the estimate, but in how we approach the project conversation.</div>
+    <div class="priority-counter">Selected: <span id="vision-count">0</span> / 3</div>
+    <div class="priority-grid">
+      <div class="pcard" data-v="kitchen"><div class="pcard-icon">🍽</div><div class="pcard-lb">Kitchen focus</div><div class="pcard-sl">Central to daily life — worth the investment</div></div>
+      <div class="pcard" data-v="outdoor"><div class="pcard-icon">🌿</div><div class="pcard-lb">Outdoor living</div><div class="pcard-sl">Decks, porches, or connection to the land</div></div>
+      <div class="pcard" data-v="energy"><div class="pcard-icon">🏠</div><div class="pcard-lb">Energy efficiency</div><div class="pcard-sl">Lower long-term operating costs on PEI</div></div>
+      <div class="pcard" data-v="craft"><div class="pcard-icon">🪚</div><div class="pcard-lb">Craftsmanship</div><div class="pcard-sl">Detail, finish quality, long-term durability</div></div>
+      <div class="pcard" data-v="space"><div class="pcard-icon">📐</div><div class="pcard-lb">Open layout</div><div class="pcard-sl">Flowing spaces and natural light</div></div>
+      <div class="pcard" data-v="lowmaint"><div class="pcard-icon">🔧</div><div class="pcard-lb">Low maintenance</div><div class="pcard-sl">Materials that require minimal upkeep</div></div>
+      <div class="pcard" data-v="timeless"><div class="pcard-icon">⏳</div><div class="pcard-lb">Timeless design</div><div class="pcard-sl">Classic over trendy — built to age well</div></div>
+      <div class="pcard" data-v="value"><div class="pcard-icon">📈</div><div class="pcard-lb">Resale value</div><div class="pcard-sl">Decisions made with future buyers in mind</div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_fin_d')">← Back</button><button class="btn-next" onclick="goTo('nh_sliders')">Next →</button></div>
+  </div>
+
+  <!-- Priority sliders -->
+  <div class="step" id="nh_sliders">
+    <div class="step-eyebrow">Step 8 of 9 · Budget direction</div>
+    <div class="step-title">Where would you focus the budget?</div>
+    <div class="step-sub">If you had to direct extra dollars, which of these would matter most? This doesn't change your estimate — it helps shape the conversation before we meet.</div>
+    <div class="pslider-wrap">
+      <div class="pslider-intro">Drag toward what matters most. There are no wrong answers.</div>
+      <div class="psl-row">
+        <div class="psl-header"><span class="psl-label">Building performance &amp; envelope</span><span class="psl-val" id="psl-perf-o">5</span></div>
+        <div class="psl-desc">Insulation, airtightness, windows — long-term comfort and operating cost</div>
+        <input type="range" min="1" max="10" value="5" id="psl_perf" oninput="document.getElementById('psl-perf-o').textContent=this.value;D.slPerf=parseInt(this.value)">
+      </div>
+      <div class="psl-row">
+        <div class="psl-header"><span class="psl-label">Kitchen &amp; bathrooms</span><span class="psl-val" id="psl-kit-o">5</span></div>
+        <div class="psl-desc">Fixtures, cabinetry, tile — the rooms people spend most time in</div>
+        <input type="range" min="1" max="10" value="5" id="psl_kit" oninput="document.getElementById('psl-kit-o').textContent=this.value;D.slKit=parseInt(this.value)">
+      </div>
+      <div class="psl-row">
+        <div class="psl-header"><span class="psl-label">Materials &amp; finishes</span><span class="psl-val" id="psl-mat-o">5</span></div>
+        <div class="psl-desc">Flooring, trim, millwork — the quality of what you see and touch</div>
+        <input type="range" min="1" max="10" value="5" id="psl_mat" oninput="document.getElementById('psl-mat-o').textContent=this.value;D.slMat=parseInt(this.value)">
+      </div>
+      <div class="psl-row">
+        <div class="psl-header"><span class="psl-label">Outdoor &amp; site</span><span class="psl-val" id="psl-out-o">5</span></div>
+        <div class="psl-desc">Decks, landscaping, driveway, outdoor spaces</div>
+        <input type="range" min="1" max="10" value="5" id="psl_out" oninput="document.getElementById('psl-out-o').textContent=this.value;D.slOut=parseInt(this.value)">
+      </div>
+      <div class="psl-row">
+        <div class="psl-header"><span class="psl-label">Longevity &amp; durability</span><span class="psl-val" id="psl-lon-o">5</span></div>
+        <div class="psl-desc">Metal roof, ICF, durable cladding — built to last with less maintenance</div>
+        <input type="range" min="1" max="10" value="5" id="psl_lon" oninput="document.getElementById('psl-lon-o').textContent=this.value;D.slLon=parseInt(this.value)">
+      </div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_vision')">← Back</button><button class="btn-next" onclick="goTo('nh_extras')">Next →</button></div>
+  </div>
+
+  <div class="step" id="nh_extras">
+    <div class="step-eyebrow">Step 8 of 9 · Additional features</div>
+    <div class="step-title">Anything else planned?</div>
+    <div class="step-sub">Site costs like septic and driveway are shown separately from your build price — they're typically owner-arranged and don't inflate what Windy Hill quotes you.</div>
+    <div class="cg">
+      <div class="ci"><input type="checkbox" id="x_deck" onchange="updTracker()"><label for="x_deck">Deck or covered porch</label></div>
+      <div class="ci"><input type="checkbox" id="x_fp" onchange="updTracker()"><label for="x_fp">Fireplace</label></div>
+      <div class="ci"><input type="checkbox" id="x_septic" onchange="updTracker()"><label for="x_septic">Septic system needed</label></div>
+      <div class="ci"><input type="checkbox" id="x_well" onchange="updTracker()"><label for="x_well">Well / water system</label></div>
+      <div class="ci"><input type="checkbox" id="x_drive" onchange="updTracker()"><label for="x_drive">Driveway &amp; grading</label></div>
+      <div class="ci"><input type="checkbox" id="x_wo" onchange="updTracker()"><label for="x_wo">Walkout basement</label></div>
+      <div class="ci"><input type="checkbox" id="x_en" onchange="updTracker()"><label for="x_en">Ensuite bathroom</label></div>
+      <div class="ci"><input type="checkbox" id="x_mud" onchange="updTracker()"><label for="x_mud">Mudroom / laundry</label></div>
+      <div class="ci"><input type="checkbox" id="x_pan" onchange="updTracker()"><label for="x_pan">Walk-in pantry</label></div>
+      <div class="ci"><input type="checkbox" id="x_gen2" onchange="updTracker()"><label for="x_gen2">Standby generator</label></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('nh_sliders')">← Back</button><button class="btn-next" onclick="goTo('s_contact')">Next →</button></div>
+  </div>
+
+  <!-- ══ GARAGE PATH ══ -->
+  <div class="step" id="gs_size">
+    <div id="gs-context-box"></div>
+    <div class="step-eyebrow">Step 5 of 9</div>
+    <div class="step-title">How big is the structure?</div>
+    <div class="step-sub">Select a standard size or use the slider for a custom footprint.</div>
+    <div class="og">
+      <div class="oc" id="gss_1"><div class="oc-lb">1 car garage</div><div class="oc-sl">~240 sq ft</div></div>
+      <div class="oc" id="gss_2"><div class="oc-lb">2 car standard</div><div class="oc-sl">~480 sq ft</div></div>
+      <div class="oc" id="gss_2xl"><div class="oc-lb">2 car oversized</div><div class="oc-sl">~576 sq ft</div></div>
+      <div class="oc" id="gss_3"><div class="oc-lb">3 car / shop</div><div class="oc-sl">~840 sq ft</div></div>
+      <div class="oc" id="gss_large"><div class="oc-lb">Large shop</div><div class="oc-sl">1,200+ sq ft</div></div>
+    </div>
+    <div class="sl-wrap" style="margin-top:1rem">
+      <div class="sl-row"><label>Custom sq ft</label><input type="range" min="200" max="3000" step="50" value="480" id="sl_gssqft" oninput="slUpd('gssqft',parseInt(this.value).toLocaleString()+' sq ft');D.gsSqft=parseInt(this.value);updTracker()"><span class="sl-val" id="sl_gssqft_o">480 sq ft</span></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('s4')">← Back</button><button class="btn-next" onclick="goTo('gs_finish')">Next →</button></div>
+  </div>
+
+  <div class="step" id="gs_finish">
+    <div class="step-eyebrow">Step 6 of 9</div>
+    <div class="step-title">What kind of finish?</div>
+    <div class="step-sub">The single biggest cost variable for a shop or garage build.</div>
+    <div id="gs-finish-err" class="val-error">Please select a finish level to continue.</div>
+    <div class="og3">
+      <div class="oc" id="gsf_basic" onclick="selectGsFinish('gsf_basic')"><div class="oc-lb">Basic garage</div><div class="oc-sl">Insulated, drywalled, one opener</div></div>
+      <div class="oc" id="gsf_heated" onclick="selectGsFinish('gsf_heated')"><div class="oc-lb">Heated shop</div><div class="oc-sl">In-floor or forced air heat, floor drain</div></div>
+      <div class="oc" id="gsf_pro" onclick="selectGsFinish('gsf_pro')"><div class="oc-lb">Professional shop</div><div class="oc-sl">400A panel, epoxy floor, full fit-out</div></div>
+      <div class="oc" id="gsf_carriage" onclick="selectGsFinish('gsf_carriage')"><div class="oc-lb">Carriage house</div><div class="oc-sl">Garage below, finished living space above — studio, suite, or guest quarters</div></div>
+    </div>
+    <div id="gsf-carriage-section" style="display:none;margin-top:0.75rem">
+      <div class="shd">Upper level use</div>
+      <div class="og">
+        <div class="oc" id="gscu_studio" onclick="D.gsCarriageUse='studio';document.querySelectorAll('#gscu_studio,#gscu_suite,#gscu_guest').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Studio / loft</div><div class="oc-sl">Open plan, kitchenette, one bathroom — ideal as a home office or creative space</div></div>
+        <div class="oc" id="gscu_suite" onclick="D.gsCarriageUse='suite';document.querySelectorAll('#gscu_studio,#gscu_suite,#gscu_guest').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Self-contained suite</div><div class="oc-sl">Separate entrance, full kitchen, bedroom, and bath — can serve as a rental unit or in-law suite</div></div>
+        <div class="oc" id="gscu_guest" onclick="D.gsCarriageUse='guest';document.querySelectorAll('#gscu_studio,#gscu_suite,#gscu_guest').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Guest quarters</div><div class="oc-sl">Bedroom(s), bathroom, and sitting area — connected to the main property, not a separate dwelling</div></div>
+      </div>
+      <div class="shd">Upper level finish</div>
+      <div class="og">
+        <div class="oc" id="gscf_standard" onclick="D.gsCarriageFinish='standard';document.querySelectorAll('#gscf_standard,#gscf_mid,#gscf_high').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Standard</div><div class="oc-sl">Functional and clean — practical finishes throughout</div></div>
+        <div class="oc" id="gscf_mid" onclick="D.gsCarriageFinish='mid';document.querySelectorAll('#gscf_standard,#gscf_mid,#gscf_high').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">Mid-range</div><div class="oc-sl">Better fixtures, engineered hardwood or LVP, quality cabinetry</div></div>
+        <div class="oc" id="gscf_high" onclick="D.gsCarriageFinish='high';document.querySelectorAll('#gscf_standard,#gscf_mid,#gscf_high').forEach(e=>e.classList.remove('sel'));this.classList.add('sel');updTracker()"><div class="oc-lb">High-end</div><div class="oc-sl">Premium tile, custom millwork, high-end fixtures throughout</div></div>
+      </div>
+      <div class="info-callout" style="margin-top:0.75rem">A carriage house with a self-contained suite may require a secondary services connection (water, sewer or septic, power) depending on municipal rules and lot configuration. Worth confirming early — we can walk you through it at the consultation.</div>
+    </div>
+    <div class="shd">
+      Roof type
+      <span class="info-wrap"><span class="info-icon" tabindex="0" role="button" aria-label="More information"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span><span class="tooltip">Metal roofing is increasingly popular on shops for its durability and low maintenance. Shingles are the most economical option.</span></span>
+    </div>
+    <div id="gs-roof-err" class="val-error">Please select a roof type to continue.</div>
+    <div class="og" id="grid_gsroof"></div>
+    <div class="shd">Foundation</div>
+    <div id="gs-foundation-err" class="val-error">Please select a foundation type to continue.</div>
+    <div class="og">
+      <div class="oc" id="gsfd_slab"><div class="oc-lb">Concrete slab</div><div class="oc-sl">Standard for garages</div></div>
+      <div class="oc" id="gsfd_frost"><div class="oc-lb">Frost wall + slab</div><div class="oc-sl">Better for heated shops</div></div>
+      <div class="oc" id="gsfd_full"><div class="oc-lb">Full foundation</div><div class="oc-sl">With storage or workspace below</div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="goTo('gs_size')">← Back</button><button class="btn-next" onclick="validateGsFinishAndContinue()">Next →</button></div>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <div class="step" id="s_contact">
+    <div class="step-eyebrow">Step 9 of 9</div>
+    <div class="step-title">Plans &amp; contact information</div>
+    <div class="step-sub">Have drawings? Upload them here for a more tailored result. No plans yet? That's where our draftsman comes in.</div>
+
+    <div class="upload-area" onclick="document.getElementById('planfile').click()">
+      <div class="u-icon">📄</div>
+      <p>Tap to upload floor plans <strong>(optional)</strong></p>
+      <p style="font-size:12px;color:var(--ink-lt)">PDF, JPG or PNG accepted</p>
+      <div class="upload-name" id="upload-name-disp"></div>
+    </div>
+    <input type="file" id="planfile" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="D.hasPlans=true;document.getElementById('upload-name-disp').textContent=this.files[0].name+' — uploaded'">
+    <div class="ir">
+      <label>When are you hoping to start?</label>
+      <select id="tl">
+        <option value="">— Select —</option>
+        <option value="asap">As soon as possible</option>
+        <option value="6mo">Within 6 months</option>
+        <option value="1yr">6–12 months</option>
+        <option value="2yr">1–2 years out</option>
+        <option value="planning">Just planning for now</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:.25rem">
+      <div class="ir"><label>First name *</label><input type="text" id="cfn" placeholder="First name"></div>
+      <div class="ir"><label>Last name</label><input type="text" id="cln" placeholder="Last name"></div>
+    </div>
+    <div class="ir"><label>Email *</label><input type="email" id="cem" placeholder="you@email.com"></div>
+    <div class="ir"><label>Phone (optional)</label><input type="tel" id="cph" placeholder="(902) 555-0100"></div>
+    <div class="ir"><label>Anything else we should know?</label><input type="text" id="cnts" placeholder="e.g. lot on Hwy 2, want ICF throughout, need draftsman..."></div>
+    <div class="err-msg" id="cerr">Please enter your first name and email to continue.</div>
+    <div class="nav"><button class="btn-back" id="contact-back-btn" onclick="contactBack()">← Back</button><button class="btn-next" onclick="showResult()">See my estimate →</button></div>
+  </div>
+
+  <!-- ══ RESULT ══ -->
+  <div class="step" id="sresult">
+    <div class="step-eyebrow">Your estimate</div>
+    <div class="step-title" id="r-greet">Here's your project estimate</div>
+
+    <!-- 1. Build range hero -->
+    <div id="r-overbanner"></div>
+    <div class="result-hero">
+      <div class="rh-eyebrow">Estimated build cost (CAD, before HST)</div>
+      <div class="rh-range" id="r-build">—</div>
+      <div class="rh-note">Order-of-magnitude based on current PEI construction costs. Final pricing depends on drawings, site conditions, and material selections. A full detailed quote follows a site visit and consultation.</div>
+      <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.45);font-family:'Oswald',sans-serif;letter-spacing:0.06em" id="r-estimate-id"></div>
+    </div>
+    <textarea id="report-payload" style="display:none" aria-hidden="true"></textarea>
+    <button class="btn-secondary-result" onclick="goBackToEdit()">← Review &amp; adjust my selections</button>
+
+    <!-- 2. Project snapshot -->
+    <div class="rc" id="r-summary"></div>
+
+    <!-- 3. Site & owner costs — always shown for home builds -->
+    <div id="r-site-costs"></div>
+
+    <!-- 4. Planning range toggle -->
+    <div id="r-toggle-wrap" style="display:none">
+      <div class="toggle-row">
+        <span class="toggle-label">Include site costs in total planning range</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="site-toggle" onchange="togglePlanningRange()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="planning-range-box" id="planning-range-box">
+        <div class="planning-range-label">Estimated total project planning range (build + site)</div>
+        <div class="planning-range-value" id="planning-range-value">—</div>
+        <div class="planning-range-note">This combines your build estimate with broad planning ranges for site costs. These are not quotes — final site costs depend heavily on the specific property. Use this as a rough ceiling for financial planning.</div>
+      </div>
+    </div>
+
+    <!-- 5. Ways to reduce cost -->
+    <div class="rc" id="r-swaps" style="display:none">
+      <div class="rc-title">Ways to reduce cost</div>
+      <p style="font-size:13px;color:var(--ink-lt);margin-bottom:14px">These are directional suggestions — areas where a different decision would reduce your overall project cost. We'll work through the specifics at the consultation.</p>
+      <div id="swap-list"></div>
+    </div>
+
+    <!-- 6. Drafting section — shown when draftingHelp is yes or maybe -->
+    <div id="r-drafting"></div>
+
+    <!-- 7. CTA -->
+    <div class="cta-box">
+      <h3>Ready to have the real conversation?</h3>
+      <p>A free consultation lets us review your project together — on site or by phone. No pressure, no commitment. Just a conversation to make sure you're headed in the right direction before spending a dollar.</p>
+      <a href="mailto:info@windyhillconstruction.ca?subject=Consultation Request" class="btn-cta-p">Request a free consultation →</a>
+    </div>
+    <p style="font-size:12px;color:var(--ink-lt);text-align:center;margin-top:1.5rem;line-height:1.7">
+      Windy Hill Construction &nbsp;·&nbsp; Prince Edward Island<br>
+      <a href="tel:9025550100" style="color:var(--forest);text-decoration:none">(902) 555-0100</a> &nbsp;·&nbsp;
+      <a href="mailto:info@windyhillconstruction.ca" style="color:var(--forest);text-decoration:none">info@windyhillconstruction.ca</a>
+    </p>
+  </div>
+</main>
+
+<script>
+const D = {
+  type:null, budgetKey:null, budgetMax:0,
+  processStage:null, plansStatus:null, draftingHelp:null,
+  landStatus:null, region:null, services:null, site:null,
+  sqft:1400, storeys:1, beds:3, baths:2, ceilHeight:8,
+  basement:null, basementFinish:null,
+  foundation:null, walls:null, roof:null, roofComplex:null, roofPitch:null,
+  siding:null, windowPackage:null, windowColor:'standard',
+  hvac:null, elecService:200,
+  garageType:null, garageSize:null, garageFinish:null,
+  cab:null, counter:null, floor:null, bath:null, trim:null, showerType:null,
+  visionPriorities:[], slPerf:5, slKit:5, slMat:5, slOut:5, slLon:5,
+  gsSqft:480, gsFinish:null, gsRoof:null, gsFoundation:null,
+  gsCarriageUse:null, gsCarriageFinish:null,
+  hasPlans:false, fname:'', lname:'', email:'', phone:'', notes:'', timeline:''
+};
+
+// ── BUDGETS: labels match new tiers, max values correctly set ──
+const BUDGETS = {
+  sub500: {mid:420000,  max:500000,  label:'Under $500k',      rate:155,
+    home:'Efficient, well-built home — practical layout, standard finishes',
+    garage:'1–2 car basic garage'},
+  u300:   {mid:725000,  max:950000,  label:'$500k\u2013$950k', rate:185,
+    home:'Solid custom home — full basement, good finishes throughout',
+    garage:'2–3 car heated shop'},
+  b300450:{mid:1175000, max:1400000, label:'$950k\u2013$1.4M', rate:230,
+    home:'Mid to upper range — ICF crawl, upgraded finishes throughout',
+    garage:'Large professional shop'},
+  b450650:{mid:1750000, max:9999999, label:'$1.4M+',           rate:285,
+    home:'Premium build — ICF full basement, high-end finishes throughout',
+    garage:'Oversized shop complex'},
+  unsure: {mid:800000,  max:9999999, label:'Not sure yet',     rate:200,
+    home:"We\u2019ll show you what\u2019s possible",
+    garage:"We\u2019ll show you what\u2019s possible"}
+};
+
+// ── Foundation options with rich tooltip data ──
+const FOUNDATION_INFO = {
+  'slab':        '5\u2019 frost wall with a 4\u201d concrete slab floor. The frost wall extends below the frost line to prevent heaving. No lower level, no floor system — good for flat lots and budget-focused builds.',
+  'icf-slab':    'ICF (Insulated Concrete Forms) frost wall with a 4\u201d concrete slab floor. Significantly better thermal performance at grade level than a standard poured frost wall.',
+  'poured-crawl':'Poured concrete walls create a crawl space (~4\'). Accessible for mechanicals. No livable lower level but better than slab for pipes and insulation continuity.',
+  'poured-full': 'Standard poured concrete full basement (~8\' ceiling). Full lower level usable for storage, mechanical room, or future finishing. Most common in PEI custom homes.',
+  'icf-crawl':   'ICF walls for the crawl space. Much better insulation than poured — significantly reduces heat loss at the perimeter. Good compromise between cost and performance.',
+  'icf-full':    'ICF full basement — the highest-performing foundation option. Excellent insulation, very strong, quiet, and resistant to moisture. Premium cost but the best long-term performance.',
+  'unsure':      'Not sure which foundation is right? We can walk you through the options based on your lot, budget, and plans at the consultation.'
+};
+
+const FOUNDATIONS = [
+  {v:'slab',        lb:'5\u2019 frost wall + concrete slab', sl:'Formed &amp; poured frost wall with 4\u201d slab floor',  cost:12000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#f0ede8',sc:'#6b6b65', img:'https://picsum.photos/seed/slabfoundation/300/150'},
+  {v:'icf-slab',    lb:'ICF frost wall + concrete slab',     sl:'ICF frost wall with 4\u201d slab floor',                  cost:22000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#e0edf8',sc:'#1a5f8a', img:'https://picsum.photos/seed/icfslab/300/150'},
+  {v:'poured-crawl',lb:'Poured crawl space',                 sl:'No full basement, good for mechanicals',                  cost:28000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#e8e2d8',sc:'#5a5a55', img:'https://picsum.photos/seed/crawlspace/300/150'},
+  {v:'poured-full', lb:'Poured full basement',               sl:'Standard 8\u2019 basement',                               cost:45000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#ddd6c8',sc:'#444441', img:'https://picsum.photos/seed/fullbasement/300/150'},
+  {v:'icf-crawl',   lb:'ICF crawl space',                    sl:'Superior insulation, no lower level',                     cost:38000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#ddeef8',sc:'#185FA5', img:'https://picsum.photos/seed/icfcrawl/300/150'},
+  {v:'icf-full',    lb:'ICF full basement',                  sl:'Best insulation + full lower level',                      cost:68000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#cce3f5',sc:'#0C447C', img:'https://picsum.photos/seed/icffull/300/150'},
+  {v:'unsure',      lb:'Not sure yet',                        sl:'We can help you decide',                                  cost:35000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#f5f2ee',sc:'#888780'},
+];
+const WALLS = [
+  {v:'2x6-batt',  lb:'2×6 + batt insulation', sl:'Standard, code-compliant, best value',  cost:0,     tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#EAF3DE',sc:'#27500A', img:'https://picsum.photos/seed/wallframing/300/150'},
+  {v:'2x6-spray', lb:'2×6 + spray foam',      sl:'High performance, great air barrier',   cost:18000, tiers:['u300','b300450','b450650','unsure'],          sw:'#dcf0e8',sc:'#0F6E56', img:'https://picsum.photos/seed/sprayfoam/300/150'},
+  {v:'icf-above', lb:'ICF above grade',        sl:'Highest insulation, solid &amp; quiet', cost:48000, tiers:['b450650','unsure'],                          sw:'#cce3f5',sc:'#0C447C', img:'https://picsum.photos/seed/icfwall/300/150'},
+  {v:'unsure',    lb:'Not sure yet',            sl:'Happy to walk you through it',          cost:9000,  tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#f5f2ee',sc:'#888780'},
+];
+const ROOFS = [
+  {v:'arch-shingle',  lb:'Architectural shingle', sl:'25\u201330 yr lifespan, best value',    cost:0,     tiers:['sub500','u300','b300450','b450650','unsure'], img:'https://picsum.photos/seed/archshingle/300/150'},
+  {v:'exposed-metal', lb:'Exposed fastener metal', sl:'40+ yr lifespan, durable mid-range',   cost:28000, tiers:['u300','b300450','b450650','unsure'],          img:'https://picsum.photos/seed/metalroof/300/150'},
+  {v:'standing-seam', lb:'Standing seam metal',    sl:'Hidden fastener, 50+ yr, premium',     cost:52000, tiers:['b300450','b450650','unsure'],                  img:'https://picsum.photos/seed/standingseam/300/150'},
+  {v:'unsure',        lb:'Not sure yet',            sl:'We can walk through it together',      cost:8000,  tiers:['sub500','u300','b300450','b450650','unsure']},
+];
+const ROOFCOMPLEX = [
+  {v:'simple',   lb:'Simple gable',  sl:'Single or double pitch',    cost:0,     tiers:['sub500','u300','b300450','b450650','unsure'], img:'https://picsum.photos/seed/simplegable/300/150'},
+  {v:'moderate', lb:'Moderate',      sl:'Hip roof, some valleys',    cost:14000, tiers:['u300','b300450','b450650','unsure'],          img:'https://picsum.photos/seed/hiproof/300/150'},
+  {v:'complex',  lb:'Complex',       sl:'Multiple pitches, dormers', cost:32000, tiers:['b450650','unsure'],                          img:'https://picsum.photos/seed/complexroof/300/150'},
+];
+const ROOFPITCH = [
+  {v:'low',      lb:'Low pitch',      sl:'4:12 or under', cost:0,     tiers:['sub500','u300','b300450','b450650','unsure'], img:'https://picsum.photos/seed/lowpitch/300/150'},
+  {v:'standard', lb:'Standard pitch', sl:'5:12 to 8:12',  cost:7000,  tiers:['sub500','u300','b300450','b450650','unsure'], img:'https://picsum.photos/seed/stdpitch/300/150'},
+  {v:'steep',    lb:'Steep pitch',    sl:'9:12 and above',cost:20000, tiers:['b300450','b450650','unsure'],                  img:'https://picsum.photos/seed/steeppitch/300/150'},
+];
+const SIDING_OPTIONS = [
+  {v:'vinyl',      lb:'Vinyl siding',              sl:'Most cost-effective exterior finish',              cost_psf:0,  tiers:['sub500','u300','b300450','b450650','unsure'], img:'https://picsum.photos/seed/vinylsiding/300/150'},
+  {v:'engineered', lb:'Engineered wood (CanExel)',  sl:'More durable with a higher-end appearance',        cost_psf:16, tiers:['u300','b300450','b450650','unsure'],          img:'https://picsum.photos/seed/canexelsiding/300/150'},
+  {v:'boardbatten',lb:'Board &amp; batten',         sl:'Custom look with more labour and detailing',       cost_psf:20, tiers:['b300450','b450650','unsure'],                  img:'https://picsum.photos/seed/boardbatten/300/150'},
+  {v:'mixed',      lb:'Mixed exterior package',     sl:'Combination of siding styles and accent materials',cost_psf:28, tiers:['b300450','b450650','unsure'],                  img:'https://picsum.photos/seed/mixedexterior/300/150'},
+];
+const WINDOW_PACKAGES = [
+  {v:'standard', lb:'Standard vinyl windows',  sl:'Standard window allowance included',        cost:0,     tiers:['sub500','u300','b300450','b450650','unsure'], img:'https://picsum.photos/seed/standardwindows/300/150'},
+  {v:'larger',   lb:'Larger window package',   sl:'More glass and natural light throughout',          cost:20000, tiers:['u300','b300450','b450650','unsure'],          img:'https://picsum.photos/seed/largewindows/300/150'},
+  {v:'premium',  lb:'Premium window package',  sl:'Larger openings and upgraded unit quality',        cost:45000, tiers:['b300450','b450650','unsure'],                  img:'https://picsum.photos/seed/premiumwindows/300/150'},
+];
+const HVACS = [
+  {v:'baseboard',    lb:'Electric baseboard',   sl:'Lowest install, higher operating cost', cost:8000,  tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#f0ede8',sc:'#6b6b65', img:'https://picsum.photos/seed/baseboard/300/150'},
+  {v:'mini-split',   lb:'Mini split heat pump', sl:'Zoned heating + cooling, no ductwork',  cost:22000, tiers:['sub500','u300','b300450','b450650','unsure'], sw:'#ddeef8',sc:'#185FA5', img:'https://picsum.photos/seed/minisplit/300/150'},
+  {v:'ducted-hp',    lb:'Ducted heat pump',     sl:'Whole-home heating + cooling',          cost:34000, tiers:['u300','b300450','b450650','unsure'],          sw:'#dcf0e8',sc:'#0F6E56', img:'https://picsum.photos/seed/ductedhvac/300/150'},
+  {v:'propane-fa',   lb:'Propane forced air',   sl:'Familiar system, propane delivery',     cost:22000, tiers:['u300','b300450','b450650','unsure'],          sw:'#FAECE7',sc:'#712B13', img:'https://picsum.photos/seed/propaneheat/300/150'},
+  {v:'infloor-only', lb:'In-floor radiant',     sl:'Boiler-fed, no cooling',                cost:40000, tiers:['b300450','b450650','unsure'],                 sw:'#FEF3C7',sc:'#92400E', img:'https://picsum.photos/seed/infloor/300/150'},
+  {v:'infloor-hp',   lb:'In-floor + heat pump', sl:'Premium comfort + cooling',             cost:58000, tiers:['b450650','unsure'],                          sw:'#FAEEDA',sc:'#633806', img:'https://picsum.photos/seed/infloorhp/300/150'},
+];
+const FINISHES = {
+  cab:    [
+    {v:'stock',     lb:'Stock cabinets',     sl:'Builder grade',             cost:0,     img:'https://picsum.photos/seed/stockcabinets/300/150'},
+    {v:'semi',      lb:'Semi-custom',        sl:'Mid-range',                 cost:12000, img:'https://picsum.photos/seed/semicustomcab/300/150'},
+    {v:'custom',    lb:'Custom millwork',    sl:'Built to spec',             cost:28000, img:'https://picsum.photos/seed/custommillwork/300/150'},
+  ],
+  counter:[
+    {v:'laminate',  lb:'Laminate',           sl:'Economical',                cost:0,     img:'https://picsum.photos/seed/laminatecounter/300/150'},
+    {v:'quartz',    lb:'Quartz',             sl:'Popular, durable',          cost:7000,  img:'https://picsum.photos/seed/quartzcounter/300/150'},
+    {v:'granite',   lb:'Granite / stone',   sl:'Natural stone',             cost:14000, img:'https://picsum.photos/seed/granitecounter/300/150'},
+  ],
+  floor:  [
+    {v:'laminate',  lb:'Laminate / LVP',     sl:'Durable, waterproof',       cost:0,     img:'https://picsum.photos/seed/lvpfloor/300/150'},
+    {v:'engineered',lb:'Engineered hardwood',sl:'Real wood, stable',         cost:10000, img:'https://picsum.photos/seed/engineeredwood/300/150'},
+    {v:'hardwood',  lb:'Solid hardwood',     sl:'Premium, refinishable',     cost:22000, img:'https://picsum.photos/seed/solidhardwood/300/150'},
+  ],
+  bath:   [
+    {v:'standard',  lb:'Standard',           sl:'Builder fixtures',          cost:0,     img:'https://picsum.photos/seed/standardbath/300/150'},
+    {v:'mid',       lb:'Mid-range',          sl:'Better fixtures',           cost:8000,  img:'https://picsum.photos/seed/midbath/300/150'},
+    {v:'high',      lb:'High-end',           sl:'Premium tile &amp; fixtures',cost:20000, img:'https://picsum.photos/seed/luxurybath/300/150'},
+  ],
+  trim:   [
+    {v:'standard',  lb:'Standard',           sl:'Hollow-core, basic trim',   cost:0,     img:'https://picsum.photos/seed/standardtrim/300/150'},
+    {v:'mid',       lb:'Mid-range',          sl:'Solid-core, craftsman',     cost:8000,  img:'https://picsum.photos/seed/craftsmanmill/300/150'},
+    {v:'custom',    lb:'Custom',             sl:'Millwork, built-ins',       cost:20000, img:'https://picsum.photos/seed/customtrim/300/150'},
+  ],
+};
+
+let swapSavings = 0;
+let appliedSwaps = {};
+
+// ── Navigation ──
+function goTo(id) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  const gw = document.getElementById('gauge-wrap');
+  const hideGauge = ['s1','s2','sai','s3','sresult'].includes(id);
+  const gaugeVisible = !hideGauge && D.budgetKey;
+  gw.style.display = gaugeVisible ? 'block' : 'none';
+  document.body.classList.toggle('gauge-visible', !!gaugeVisible);
+  const stepsMap = {
+    s1:0, s2:1, sai:1, s3:2, s4:3,
+    nh_size:4, nh_found:5, nh_walls:5, nh_roof:5, nh_hvac:6, nh_garage:6,
+    nh_fin_a:7, nh_fin_b:7, nh_fin_c:7, nh_fin_d:7, nh_vision:7, nh_sliders:7, nh_extras:7,
+    gs_size:4, gs_finish:5,
+    s_contact:8, sresult:9
+  };
+  const total = 9;
+  const n = stepsMap[id] || 0;
+  const pct = id==='sresult' ? 100 : id==='sai' ? 8 : Math.max(5, Math.round(n/total*100));
+  document.getElementById('prog-fill').style.width = pct + '%';
+  if (id==='sresult') document.getElementById('prog-label').textContent = 'COMPLETE';
+  else if (id==='sai') document.getElementById('prog-label').textContent = 'PERSONALIZING...';
+  else document.getElementById('prog-label').textContent = n > 0 ? ('STEP ' + n + ' OF ' + total) : 'START';
+}
+
+function goBackToEdit() {
+  const backs = {home:'nh_extras', garage:'gs_finish'};
+  goTo(backs[D.type] || 'nh_extras');
+}
+function contactBack() {
+  const backs = {home:'nh_extras', garage:'gs_finish'};
+  goTo(backs[D.type] || 'nh_extras');
+}
+
+// ── Validation helper ──
+// errId can be the step ID (auto-derives error element) or an explicit error element ID
+function selectType(type, el) {
+  D.type = type;
+  document.querySelectorAll('#s1-grid .oc').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  populateBudgetGrid();
+  // Selection feedback
+  const fb = document.getElementById('s1-selection-feedback');
+  if (fb) {
+    const label = el.querySelector('.oc-lb')?.textContent || type;
+    fb.textContent = 'Selected: ' + label;
+    fb.style.opacity = '1';
+  }
+}
+function validateAndGo(errId, toId, checkFn, altAction) {
+  const errEl = document.getElementById(errId + '-err') || document.getElementById(errId.replace(/_/g,'-') + '-err');
+  if (!checkFn()) {
+    if (errEl) { errEl.classList.add('visible'); setTimeout(()=>errEl.classList.remove('visible'), 4000); }
+    return;
+  }
+  if (errEl) errEl.classList.remove('visible');
+  if (altAction) altAction(); else goTo(toId);
+}
+
+// ── Step 3 validation (planning stage + plans status required) ──
+function validateS3AndContinue() {
+  const psErr = document.getElementById('s3-ps-err');
+  const plErr = document.getElementById('s3-pl-err');
+  const dhErr = document.getElementById('s3-dh-err');
+  const dhSection = document.getElementById('s3-dh-section');
+  let ok = true;
+  function showErr(el) { el.classList.add('visible'); setTimeout(()=>el.classList.remove('visible'),4000); ok=false; }
+  if (!D.processStage) showErr(psErr);
+  if (!D.plansStatus)  showErr(plErr);
+  // Only validate drafting-help if the section is visible (not auto-hidden)
+  const dhVisible = dhSection && dhSection.style.display !== 'none';
+  if (dhVisible && !D.draftingHelp) showErr(dhErr);
+  if (!ok) return;
+  goTo('s4');
+}
+
+// ── Step 4 validation ──
+function validateS4AndContinue() {
+  const landErr = document.getElementById('s4-land-err');
+  let ok = true;
+  function showErr(el) { el.classList.add('visible'); setTimeout(()=>el.classList.remove('visible'),4000); ok=false; }
+  if (!D.landStatus) showErr(landErr);
+  if (D.type === 'home') {
+    const svcErr  = document.getElementById('s4-services-err');
+    const siteErr = document.getElementById('s4-site-err');
+    if (!D.services) showErr(svcErr);
+    if (!D.site)     showErr(siteErr);
+  }
+  if (!ok) return;
+  if (D.type === 'garage') goTo('gs_size'); else goTo('nh_size');
+}
+
+// ── Home size step validation (basement selection required) ──
+function validateSizeAndContinue() {
+  const err = document.getElementById('nh-size-basement-err');
+  if (!D.basement) {
+    err.classList.add('visible');
+    setTimeout(() => err.classList.remove('visible'), 4000);
+    return;
+  }
+  err.classList.remove('visible');
+  // Auto-set foundation if basement chosen
+  if (D.basement === 'bsmt_unfinished' || D.basement === 'bsmt_finished') {
+    if (!D.foundation || D.foundation === 'slab' || D.foundation === 'poured-crawl' || D.foundation === 'icf-slab' || D.foundation === 'icf-crawl') {
+      D.foundation = 'poured-full';
+    }
+  } else {
+    // No basement — clear any auto-set full foundation
+    if (D.foundation === 'poured-full' || D.foundation === 'icf-full') {
+      D.foundation = null;
+    }
+  }
+  goTo('nh_found');
+}
+
+// ── Basement card selection ──
+function selectBasement(val) {
+  D.basement = val;
+  document.querySelectorAll('#bsmt_none,#bsmt_unfinished,#bsmt_finished').forEach(el => el.classList.remove('sel'));
+  const el = document.getElementById(val);
+  if (el) el.classList.add('sel');
+  const finSection = document.getElementById('bsmt-finish-section');
+  if (finSection) finSection.style.display = val === 'bsmt_finished' ? 'block' : 'none';
+  // Clear finish if switching away from finished
+  if (val !== 'bsmt_finished') { D.basementFinish = null; }
+  updTracker();
+}
+
+// ── Carriage house section toggle ──
+function selectGsFinish(val) {
+  D.gsFinish = val;
+  document.querySelectorAll('#gsf_basic,#gsf_heated,#gsf_pro,#gsf_carriage').forEach(el => el.classList.remove('sel'));
+  const el = document.getElementById(val);
+  if (el) el.classList.add('sel');
+  const carriageSection = document.getElementById('gsf-carriage-section');
+  if (carriageSection) carriageSection.style.display = val === 'gsf_carriage' ? 'block' : 'none';
+  if (val !== 'gsf_carriage') { D.gsCarriageUse = null; D.gsCarriageFinish = null; }
+  updTracker();
+}
+
+
+function validateGarageAndContinue() {
+  const typeErr   = document.getElementById('nh-garage-err');
+  const sizeErr   = document.getElementById('nh-garage-size-err');
+  const finishErr = document.getElementById('nh-garage-finish-err');
+  let ok = true;
+  function showErr(el) { el.classList.add('visible'); setTimeout(()=>el.classList.remove('visible'),4000); ok=false; }
+  if (!D.garageType) { showErr(typeErr); return; }
+  typeErr.classList.remove('visible');
+  if (D.garageType !== 'none') {
+    if (!D.garageSize)   showErr(sizeErr);
+    if (!D.garageFinish) showErr(finishErr);
+  } else {
+    // Clear size/finish if no garage selected
+    D.garageSize = null; D.garageFinish = null;
+  }
+  if (!ok) return;
+  goTo('nh_fin_a');
+}
+
+// ── Kitchen finishes validation (cab + counter both required) ──
+function validateFinAAndContinue() {
+  const cabErr     = document.getElementById('nh-fin-a-cab-err');
+  const counterErr = document.getElementById('nh-fin-a-counter-err');
+  let ok = true;
+  function showErr(el) { el.classList.add('visible'); setTimeout(()=>el.classList.remove('visible'),4000); ok=false; }
+  if (!D.cab)     showErr(cabErr);
+  if (!D.counter) showErr(counterErr);
+  if (!ok) return;
+  goTo('nh_fin_b');
+}
+
+// ── Bathroom finishes validation (bath fixtures + shower type both required) ──
+function validateFinBAndContinue() {
+  const bathErr   = document.getElementById('nh-fin-b-bath-err');
+  const showerErr = document.getElementById('nh-fin-b-shower-err');
+  let ok = true;
+  function showErr(el) { el.classList.add('visible'); setTimeout(()=>el.classList.remove('visible'),4000); ok=false; }
+  if (!D.bath)        showErr(bathErr);
+  if (!D.showerType)  showErr(showerErr);
+  if (!ok) return;
+  goTo('nh_fin_c');
+}
+
+// ── Garage/shop finish page validation (finish + roof + foundation all required) ──
+function validateExteriorAndContinue() {
+  const errEl = document.getElementById('nh-roof-err');
+  const missing = [];
+  if (!D.roof)          missing.push('roof material');
+  if (!D.roofComplex)   missing.push('roof complexity');
+  if (!D.roofPitch)     missing.push('roof pitch');
+  if (!D.siding)        missing.push('siding');
+  if (!D.windowPackage) missing.push('window package');
+  if (missing.length > 0) {
+    errEl.textContent = 'Please select: ' + missing.join(', ') + '.';
+    errEl.classList.add('visible');
+    setTimeout(() => errEl.classList.remove('visible'), 5000);
+    return;
+  }
+  errEl.classList.remove('visible');
+  goTo('nh_hvac');
+}
+
+function validateGsFinishAndContinue() {
+  const finErr  = document.getElementById('gs-finish-err');
+  const roofErr = document.getElementById('gs-roof-err');
+  const fndErr  = document.getElementById('gs-foundation-err');
+  let ok = true;
+  function showErr(el) { el.classList.add('visible'); setTimeout(()=>el.classList.remove('visible'),4000); ok=false; }
+  if (!D.gsFinish)     showErr(finErr);
+  if (!D.gsRoof)       showErr(roofErr);
+  if (!D.gsFoundation) showErr(fndErr);
+  if (!ok) return;
+  goTo('s_contact');
+}
+
+// ── Plans status conditional display ──
+function updPlansContext(val) {
+  const draftInfo = document.getElementById('s3-drafting-info');
+  const draftHelpSection = document.getElementById('s3-dh-section');
+  const hasDesigner = val === 'pl_working' || val === 'pl_full';
+
+  // Show drafting info card only when user doesn't have plans yet
+  if (draftInfo) draftInfo.style.display = hasDesigner ? 'none' : 'block';
+
+  // Hide the drafting-help question and auto-set if they already have a designer/drawings
+  if (draftHelpSection) draftHelpSection.style.display = hasDesigner ? 'none' : 'block';
+  if (hasDesigner) {
+    D.draftingHelp = 'dh_no';
+    // Clear any visible selection in dh grid
+    document.querySelectorAll('#s3-dh-grid .oc').forEach(c => c.classList.remove('sel'));
+  } else {
+    // Only clear auto-set if user hasn't manually chosen yet
+    if (D.draftingHelp === 'dh_no') D.draftingHelp = null;
+  }
+}
+
+function slUpd(id, txt) { document.getElementById('sl_' + id + '_o').textContent = txt; }
+
+function updCeilHeight(h) {
+  D.ceilHeight = h;
+  const labels = {8:"8' \u2014 standard", 9:"9' \u2014 upgrade", 10:"10' \u2014 premium"};
+  document.getElementById('sl_ceil_o').textContent = labels[h] || h + "' ceilings";
+  updTracker();
+}
+
+function getLivingArea() {
+  const mult = D.storeys === 2 ? 1.9 : D.storeys === 1.5 ? 1.55 : 1;
+  return Math.round(D.sqft * mult);
+}
+
+function updSizeConstraints() {
+  const living = getLivingArea();
+  let maxBed, maxBath;
+  if      (living < 900)  { maxBed = 2; maxBath = 1.5; }
+  else if (living < 1300) { maxBed = 3; maxBath = 2;   }
+  else if (living < 1800) { maxBed = 4; maxBath = 2.5; }
+  else if (living < 2500) { maxBed = 5; maxBath = 3.5; }
+  else                    { maxBed = 6; maxBath = 5;   }
+
+  const bedEl  = document.getElementById('sl_beds');
+  const bathEl = document.getElementById('sl_baths');
+  if (!bedEl || !bathEl) return;
+
+  bedEl.max  = maxBed;
+  bathEl.max = maxBath;
+
+  if (D.beds > maxBed) {
+    D.beds = maxBed;
+    bedEl.value = maxBed;
+    document.getElementById('sl_beds_o').textContent = maxBed + ' bed';
+  }
+  if (D.baths > maxBath) {
+    D.baths = maxBath;
+    bathEl.value = maxBath;
+    document.getElementById('sl_baths_o').textContent = maxBath + ' bath';
+  }
+}
+
+// ── Card selection via event delegation ──
+// Attach one listener per grid container rather than per card.
+// This fires correctly regardless of which child element is clicked.
+function setupGridDelegation() {
+  document.addEventListener('click', e => {
+    // Skip vision priority cards — they manage their own multi-select toggle
+    if (e.target.closest('.pcard')) return;
+
+    // Handle .oc cards
+    const oc = e.target.closest('.oc:not(.locked)');
+    if (oc) {
+      const grid = oc.closest('.og,.og2,.og3') || oc.parentElement;
+      if (grid) grid.querySelectorAll('.oc').forEach(c => c.classList.remove('sel'));
+      oc.classList.add('sel');
+      return;
+    }
+
+    // Handle .fc cards
+    const fc = e.target.closest('.fc:not(.locked)');
+    if (fc) {
+      const grid = fc.closest('.og,.og2,.og3') || fc.parentElement;
+      if (grid) grid.querySelectorAll('.fc').forEach(c => c.classList.remove('sel'));
+      fc.classList.add('sel');
+    }
+  });
+}
+
+function ocSel(el, key, val) {
+  D[key] = val;
+  updTracker();
+  showCardFeedback(el);
+}
+function fcSel(el, key, val) {
+  D[key] = val;
+  updTracker();
+  showCardFeedback(el);
+}
+
+// ── Selection feedback: subtle "Selected: X" shown near the card grid ──
+function showCardFeedback(el) {
+  if (!el) return;
+  const label = el.querySelector('.oc-lb, .fc-lb')?.textContent?.trim();
+  if (!label) return;
+  const grid = el.closest('.og,.og2,.og3');
+  if (!grid) return;
+  let fb = grid.nextElementSibling;
+  // Only reuse an existing feedback el; otherwise insert one
+  if (!fb || !fb.classList.contains('card-sel-feedback')) {
+    fb = document.createElement('div');
+    fb.className = 'card-sel-feedback';
+    fb.style.cssText = 'font-size:12px;color:var(--forest);font-weight:500;margin-top:5px;margin-bottom:2px;opacity:0;transition:opacity .2s;min-height:18px';
+    grid.after(fb);
+  }
+  fb.textContent = 'Selected: ' + label;
+  fb.style.opacity = '1';
+}
+
+// ── Vision priorities ──
+function setupVisionCards() {
+  document.querySelectorAll('.pcard').forEach(card => {
+    card.addEventListener('click', () => {
+      const v = card.dataset.v;
+      const idx = D.visionPriorities.indexOf(v);
+      if (idx > -1) {
+        D.visionPriorities.splice(idx, 1);
+        card.classList.remove('sel');
+      } else {
+        if (D.visionPriorities.length >= 3) return;
+        D.visionPriorities.push(v);
+        card.classList.add('sel');
+      }
+      document.getElementById('vision-count').textContent = D.visionPriorities.length;
+      document.querySelectorAll('.pcard:not(.sel)').forEach(c => {
+        c.classList.toggle('maxed', D.visionPriorities.length >= 3);
+      });
+    });
+  });
+}
+
+// ── Grid builders ──
+function buildOcGrid(containerId, items, key) {
+  const tier = D.budgetKey || 'unsure';
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  items.forEach(it => {
+    const ok = it.tiers ? it.tiers.includes(tier) : true;
+    const el = document.createElement('div');
+    el.className = 'oc' + (ok ? '' : ' locked') + (it.img ? ' has-img' : '');
+    const imgHtml = it.img
+      ? `<div class="oc-img-wrap"><div class="oc-img" data-img="${it.img}"></div></div>`
+      : '';
+    el.innerHTML = imgHtml
+      + '<div class="oc-lb">' + it.lb + '</div>'
+      + (it.sl ? '<div class="oc-sl">' + it.sl + '</div>' : '')
+      + (!ok ? '<div class="oc-tag">Outside this budget range</div>' : '');
+    if (ok) el.addEventListener('click', () => ocSel(el, key, it.v));
+    c.appendChild(el);
+  });
+  applyCardImages(c);
+}
+
+// ── Foundation grid builder with JS-positioned tooltips ──
+function buildFoundationGrid() {
+  const tier = D.budgetKey || 'unsure';
+  const c = document.getElementById('grid_foundation');
+  if (!c) return;
+  c.innerHTML = '';
+  FOUNDATIONS.forEach(it => {
+    const ok = it.tiers.includes(tier);
+    const el = document.createElement('div');
+    el.className = 'fc' + (ok ? '' : ' locked');
+    const tooltipText = FOUNDATION_INFO[it.v] || '';
+    const swatchHtml = it.img
+      ? `<div class="oc-img-wrap"><div class="oc-img" data-img="${it.img}"></div></div>`
+      : `<div class="fc-swatch" style="background:${it.sw};color:${it.sc}">${it.lb}</div>`;
+    el.innerHTML = swatchHtml
+      + '<div class="fc-body"><div class="fc-lb">' + it.lb
+      + (tooltipText ? '<span class="info-wrap"><span class="info-icon fnd-info" tabindex="0" role="button" aria-label="More information" data-tip="' + tooltipText.replace(/"/g,'&quot;') + '"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7.25" stroke="#2D4A2D" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx="0.75" fill="#2D4A2D"/><circle cx="8" cy="4.5" r="1" fill="#2D4A2D"/></svg></span></span>' : '')
+      + '</div><div class="fc-sl">' + it.sl + '</div>'
+      + (!ok ? '<span class="oc-tag">Outside this budget range</span>' : '')
+      + '</div>';
+    if (ok) el.addEventListener('click', () => {
+      fcSel(el, 'foundation', it.v);
+      // If new foundation is not ICF and user had ICF walls selected, clear it
+      const newIsIcf = it.v.startsWith('icf');
+      if (!newIsIcf && D.walls === 'icf-above') {
+        D.walls = null;
+      }
+      // Rebuild walls grid if it exists (to lock/unlock ICF wall option)
+      const wallGrid = document.getElementById('grid_walls');
+      if (wallGrid && wallGrid.children.length > 0) {
+        buildFcGrid('grid_walls', WALLS, 'walls');
+        // Re-apply current selection visual if still valid
+        if (D.walls) {
+          wallGrid.querySelectorAll('.fc').forEach(fc => {
+            if (fc.querySelector('.fc-lb')?.textContent === WALLS.find(w=>w.v===D.walls)?.lb) fc.classList.add('sel');
+          });
+        }
+      }
+    });
+    c.appendChild(el);
+  });
+  applyCardImages(c);
+  // Wire JS tooltip for foundation icons (avoids overflow:hidden clip)
+  setupFloatingTooltips();
+}
+
+function setupFloatingTooltips() {
+  // Create a shared floating tooltip element
+  let tip = document.getElementById('js-tooltip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'js-tooltip';
+    tip.style.cssText = 'position:fixed;background:#1E3220;color:white;font-size:12px;line-height:1.55;padding:9px 13px;border-radius:7px;width:268px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:9999;font-family:Source Sans 3,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.22)';
+    document.body.appendChild(tip);
+  }
+  document.querySelectorAll('.fnd-info').forEach(icon => {
+    icon.addEventListener('mouseenter', (e) => {
+      tip.textContent = icon.dataset.tip;
+      tip.style.opacity = '1';
+      positionTip(tip, icon);
+    });
+    icon.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+    icon.addEventListener('focus', (e) => {
+      tip.textContent = icon.dataset.tip;
+      tip.style.opacity = '1';
+      positionTip(tip, icon);
+    });
+    icon.addEventListener('blur', () => { tip.style.opacity = '0'; });
+  });
+}
+
+function positionTip(tip, anchor) {
+  const rect = anchor.getBoundingClientRect();
+  const tipW = 268;
+  let left = rect.left + rect.width/2 - tipW/2;
+  // Clamp to viewport
+  left = Math.max(8, Math.min(left, window.innerWidth - tipW - 8));
+  tip.style.left = left + 'px';
+  tip.style.top = (rect.top - 8 - tip.offsetHeight) + 'px';
+  // If above viewport, show below
+  if (rect.top - tip.offsetHeight < 8) {
+    tip.style.top = (rect.bottom + 8) + 'px';
+  }
+}
+
+function buildFcGrid(containerId, items, key) {
+  const tier = D.budgetKey || 'unsure';
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  items.forEach(it => {
+    const tierOk = it.tiers ? it.tiers.includes(tier) : true;
+    // ICF above-grade walls require an ICF foundation
+    let ok = tierOk;
+    let lockReason = '';
+    if (key === 'walls' && it.v === 'icf-above') {
+      const hasIcfFoundation = D.foundation && D.foundation.startsWith('icf');
+      if (!hasIcfFoundation) { ok = false; lockReason = 'Requires ICF foundation'; }
+    }
+    const el = document.createElement('div');
+    el.className = 'fc' + (ok ? '' : ' locked');
+    const swatchHtml = it.img
+      ? `<div class="oc-img-wrap"><div class="oc-img" data-img="${it.img}"></div></div>`
+      : `<div class="fc-swatch" style="background:${it.sw};color:${it.sc}">${it.lb}</div>`;
+    el.innerHTML = swatchHtml
+      + '<div class="fc-body"><div class="fc-lb">' + it.lb + '</div><div class="fc-sl">' + it.sl + '</div>'
+      + (!ok ? '<span class="oc-tag">' + (lockReason || 'Outside this budget range') + '</span>' : '') + '</div>';
+    if (ok) el.addEventListener('click', () => fcSel(el, key, it.v));
+    c.appendChild(el);
+  });
+  applyCardImages(c);
+}
+
+function buildFinishGrid(containerId, items, key) {
+  const tier = D.budgetKey || 'unsure';
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  items.forEach((it, i) => {
+    const locked = tier === 'sub500' && i > 1;
+    const el = document.createElement('div');
+    el.className = 'oc' + (locked ? ' locked' : '') + (it.img ? ' has-img' : '');
+    const imgHtml = it.img
+      ? `<div class="oc-img-wrap"><div class="oc-img" data-img="${it.img}"></div></div>`
+      : '';
+    el.innerHTML = imgHtml
+      + '<div class="oc-lb">' + it.lb + '</div>'
+      + '<div class="oc-sl">' + it.sl + '</div>'
+      + (locked ? '<div class="oc-tag">Outside this budget range</div>' : '');
+    if (!locked) el.addEventListener('click', () => ocSel(el, key, it.v));
+    c.appendChild(el);
+  });
+  applyCardImages(c);
+}
+
+function populateBudgetGrid() {
+  const type = D.type || 'home';
+  const grid = document.getElementById('budget-grid');
+  const keys = ['sub500','u300','b300450','b450650','unsure'];
+  grid.innerHTML = '';
+  keys.forEach(k => {
+    const b = BUDGETS[k];
+    const el = document.createElement('div');
+    el.className = 'oc';
+    el.id = 'b_' + k;
+    el.innerHTML = '<div class="oc-lb">' + b.label + '</div><div class="oc-sl">' + (b[type] || b.home) + '</div>';
+    el.addEventListener('click', () => {
+      grid.querySelectorAll('.oc').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel');
+      D.budgetKey = k; D.budgetMax = BUDGETS[k].max;
+    });
+    grid.appendChild(el);
+  });
+}
+
+// ── Gauge tracker ──
+function updTracker() {
+  if (!D.budgetKey) return;
+  const gw = document.getElementById('gauge-wrap');
+  if (!gw) return;
+  // Show tracker once budget is set and we're past S2
+  gw.style.display = 'block';
+  document.body.classList.add('gauge-visible');
+  const result = calculateFinalEstimate();
+  const est = result.buildLow;
+  const max = BUDGETS[D.budgetKey]?.max || 9999999;
+  const gf = document.getElementById('gauge-fill');
+  const gs = document.getElementById('gauge-status-text');
+  const gsub = document.getElementById('gauge-sub');
+  if (!gf || !gs || !gsub) return;
+  if (D.budgetKey === 'b450650' || D.budgetKey === 'unsure') {
+    // No hard ceiling — compare against a typical project reference range
+    const refMax = 1400000;
+    const pctRef = Math.min(Math.round((est / refMax) * 100), 100);
+    gf.style.width = pctRef + '%';
+    gf.className = 'gauge-fill ok';
+    gs.textContent = 'Tracking estimate'; gs.className = 'gauge-status-text ok';
+    gsub.textContent = 'Tracking estimate relative to typical project ranges — all options are on the table.';
+    return;
+  }
+  const pct = Math.min(Math.round((est / max) * 100), 100);
+  gf.style.width = pct + '%';
+  if (est > max) {
+    gf.className = 'gauge-fill over';
+    gs.textContent = 'Beyond your stated range'; gs.className = 'gauge-status-text over';
+    gsub.textContent = 'Your selections are tracking above your budget. We\'ll show you where to adjust at the end.';
+  } else if (est > max * 0.88) {
+    gf.className = 'gauge-fill warn';
+    gs.textContent = 'Approaching upper range'; gs.className = 'gauge-status-text warn';
+    gsub.textContent = 'This combination is approaching the top of your stated range.';
+  } else {
+    gf.className = 'gauge-fill ok';
+    gs.textContent = 'Tracking well within budget'; gs.className = 'gauge-status-text ok';
+    gsub.textContent = 'This setup is tracking well within your range based on what we know so far.';
+  }
+}
+
+// ── Electrical service logic ──
+// Electric heating = baseboard, mini-split, ducted-hp, infloor-hp
+// Fuel heating = propane-fa, infloor-only
+function calcElec() {
+  const electricHvac = ['baseboard','mini-split','ducted-hp','infloor-hp'].includes(D.hvac);
+  const fuelHvac     = ['propane-fa','infloor-only'].includes(D.hvac);
+  const ev     = document.getElementById('el_ev')?.checked;
+  const hottub = document.getElementById('el_hottub')?.checked;
+  const pool   = document.getElementById('el_pool')?.checked;
+  const shop   = document.getElementById('el_shop')?.checked;
+  const wrap   = document.getElementById('elec-badge-wrap');
+  if (!wrap) return;
+
+  // Count all high-load items
+  const highLoads = [ev, hottub, pool, shop].filter(Boolean).length;
+
+  // Determine service level
+  let service = 200;
+  let msg = '';
+  let badgeClass = 'ok';
+
+  if (electricHvac && (hottub || pool)) {
+    // Electric heating + hot tub or pool → 400A
+    service = 400;
+    badgeClass = 'warn';
+    msg = 'With an electric heating system, adding a hot tub or pool requires a 400A service. Included in your estimate.';
+  } else if (highLoads >= 3) {
+    // 3+ high-load items regardless of heating → 400A
+    service = 400;
+    badgeClass = 'warn';
+    msg = 'Three or more high-load items require a 400A electrical service. Included in your estimate.';
+  } else if (fuelHvac && (hottub || pool)) {
+    // Fuel heating + hot tub or pool → stays 200A but tight
+    service = 200;
+    badgeClass = 'ok';
+    msg = '200A service will accommodate this combination, but leaves limited capacity for future additions. Worth discussing at the consultation.';
+  } else if (service === 200) {
+    msg = '';
+    badgeClass = 'ok';
+  }
+
+  D.elecService = service;
+  const badge = service === 400
+    ? '<div class="elec-badge warn">400A service recommended</div>'
+    : '<div class="elec-badge ok">200A service — included in base build cost</div>';
+  wrap.innerHTML = badge + (msg ? '<p style="font-size:12px;color:var(--ink-lt);margin-top:5px;margin-bottom:.25rem;line-height:1.55">' + msg + '</p>' : '');
+  updTracker();
+}
+
+function updateGarageSection() {
+  const section = document.getElementById('garage-size-section');
+  if (section) section.style.display = (D.garageType === 'none') ? 'none' : 'block';
+}
+
+// ── runAI: personalise and route ──
+function runAI() {
+  if (!D.budgetKey) return;
+  D.budgetMax = BUDGETS[D.budgetKey]?.max || 9999999;
+  goTo('sai');
+  const msgs = ['Dialing in realistic build ranges for your project…','Tailoring the question flow…','Almost ready…'];
+  let i = 0;
+  const iv = setInterval(() => { document.getElementById('ai-msg').textContent = msgs[Math.min(i++,2)]; }, 900);
+  setTimeout(() => {
+    clearInterval(iv);
+    buildFoundationGrid();
+    buildFcGrid('grid_walls', WALLS, 'walls');
+    buildOcGrid('grid_roof', ROOFS, 'roof');
+    buildOcGrid('grid_roofcomplex', ROOFCOMPLEX, 'roofComplex');
+    buildOcGrid('grid_roofpitch', ROOFPITCH, 'roofPitch');
+    buildOcGrid('grid_siding', SIDING_OPTIONS, 'siding');
+    buildOcGrid('grid_windows', WINDOW_PACKAGES, 'windowPackage');
+    buildFcGrid('grid_hvac', HVACS, 'hvac');
+    buildFinishGrid('grid_cab', FINISHES.cab, 'cab');
+    buildFinishGrid('grid_counter', FINISHES.counter, 'counter');
+    buildFinishGrid('grid_floor', FINISHES.floor, 'floor');
+    buildFinishGrid('grid_bath', FINISHES.bath, 'bath');
+    buildFinishGrid('grid_trim', FINISHES.trim, 'trim');
+    buildOcGrid('grid_gsroof', ROOFS, 'gsRoof');
+
+    const isSimplified = D.budgetKey === 'sub500';
+    const simplifiedMsg = isSimplified ? '<div class="simplified-note">At this range, keeping the structure straightforward typically delivers the best result — simple layout, practical finishes. We\'ll guide you toward combinations that work well here.</div>' : '';
+
+    const contextCopy = {
+      sub500:  {home:'A practical, well-built home is very achievable at this range. We\'ll focus on the combinations that deliver real value without overreaching.',garage:'A well-built 1–2 car garage is achievable at this budget.'},
+      u300:    {home:'Your budget is right in the sweet spot for a solid custom home on PEI — full basement, good finishes, room to make it yours.',garage:'A heated shop or 2–3 car garage is well within reach here.'},
+      b300450: {home:'You have real flexibility here. Most of the main options are open to you — we\'ll filter out the combinations that push past your range.',garage:'Most shop and garage configurations are available at this range.'},
+      b450650: {home:'Most options are on the table at this budget. Let\'s go through everything and land on what you actually want.',garage:'Any shop configuration is available.'},
+      unsure:  {home:'We\'ll show you everything and let you explore. Skip anything that doesn\'t feel right.',garage:'We\'ll show you all options.'}
+    };
+    const prefix = D.type === 'garage' ? 'gs' : 'nh';
+    const bKey = D.budgetKey || 'unsure';
+    const copy = contextCopy[bKey]?.[D.type] || contextCopy.unsure[D.type] || '';
+    const ins = document.getElementById(prefix + '-context-box');
+    if (ins) ins.innerHTML = simplifiedMsg + '<div class="context-box"><div class="context-box-lbl">Tailored to your project</div><p>' + copy + '</p></div>';
+
+    const fnSimp = document.getElementById('nh-fin-a-simplified');
+    if (fnSimp) fnSimp.style.display = isSimplified ? 'block' : 'none';
+
+    // Show/hide site section based on project type
+    const siteSection = document.getElementById('s4-home-section');
+    if (siteSection) siteSection.style.display = (D.type === 'home') ? 'block' : 'none';
+
+    goTo('s3');
+  }, 2600);
+}
+
+// ── Estimate ──
+// ── Scope tier + minimum pricing floor ──
+function getScopeTier() {
+  let score = 0;
+  let strongDrivers = 0;
+
+  // Helper to add a strong driver
+  function strong(n) { score += n; strongDrivers++; }
+
+  // ── Ceiling height ──
+  if (D.ceilHeight === 9)  score += 1;         // light
+  if (D.ceilHeight === 10) score += 2;         // medium
+
+  // ── Foundation ──
+  if (D.foundation === 'icf-slab')    score += 1;
+  if (D.foundation === 'poured-crawl') score += 1;
+  if (D.foundation === 'poured-full') score += 2;        // medium — very common on PEI
+  if (D.foundation === 'icf-crawl')   score += 2;
+  if (D.foundation === 'icf-full')    strong(3);         // strong: ICF basement
+
+  // ── Walls ──
+  if (D.walls === '2x6-spray') score += 1;
+  if (D.walls === 'icf-above') strong(3);          // strong: ICF above-grade
+
+  // ── Roof material ──
+  if (D.roof === 'exposed-metal')  score += 2;     // medium
+  if (D.roof === 'standing-seam')  strong(3);      // strong: standing seam
+
+  // ── Roof complexity ──
+  if (D.roofComplex === 'moderate') score += 1;
+  if (D.roofComplex === 'complex')  score += 1;    // light — normal premium custom feature
+  if (D.roofPitch === 'steep')      score += 1;
+
+  // ── Siding ──
+  if (D.siding === 'engineered')  score += 1;      // light
+  if (D.siding === 'boardbatten') score += 2;      // medium
+  if (D.siding === 'mixed')       strong(3);       // strong: mixed exterior
+
+  // ── Windows ──
+  if (D.windowPackage === 'larger')  score += 2;   // medium
+  if (D.windowPackage === 'premium') strong(3);    // strong
+  if (D.windowColor === 'black')     score += 1;   // light
+
+  // ── HVAC ──
+  if (D.hvac === 'ducted-hp' || D.hvac === 'propane-fa') score += 1;
+  if (D.hvac === 'infloor-only' || D.hvac === 'infloor-hp') score += 2; // medium — not a strong driver
+
+  // ── Interior finishes ──
+  if (D.cab === 'semi')    score += 1;
+  if (D.cab === 'custom')  score += 2;             // medium — premium kitchen alone ≠ luxury
+  if (D.bath === 'mid')    score += 1;
+  if (D.bath === 'high')   score += 2;             // medium
+  if (D.floor === 'hardwood') score += 1;          // light
+  if (D.trim === 'custom')    score += 1;          // light
+
+  // ── Bedrooms / bathrooms ──
+  if (D.beds > 3)   score += Math.min(D.beds  - 3, 2);          // light, capped
+  if (D.baths > 2)  score += Math.min(Math.floor((D.baths - 2) * 2), 4); // medium, capped
+
+  // ── Garage ──
+  // Only large garages add to scope tier; garage cost handled in calculateGarageCost()
+  if (D.garageSize === 'gs_2xl' || D.garageSize === 'gs_3') score += 1; // light
+
+  // ── Finished living area ──
+  const living = getLivingArea();
+  if (living > 2500) score += 1;
+  if (living > 3500) { score += 3; strongDrivers++; } // strong: very large home
+
+  // ── Tier classification ──
+  // Luxury requires high score AND at least 3 strong drivers
+  if (score <= 3)                          return { tier: 'economical',      minRate: 250, score, strongDrivers };
+  if (score <= 8)                          return { tier: 'standard_custom', minRate: 275, score, strongDrivers };
+  if (score <= 14 || strongDrivers < 4)   return { tier: 'premium_custom',  minRate: 300, score, strongDrivers };
+  return                                          { tier: 'luxury_complex',  minRate: 325, score, strongDrivers };
+}
+
+// ══════════════════════════════════════════════════════
+// PRICING ENGINE — layered model
+// Floor applies to base build only; upgrades always show
+// ══════════════════════════════════════════════════════
+
+function calculateBaseBuildCost() {
+  // Standalone garage project
+  if (D.type === 'garage') {
+    const rates = {gsf_basic:105, gsf_heated:165, gsf_pro:220};
+    let cost = (D.gsSqft || 480) * (rates[D.gsFinish] || 120);
+    // Carriage house: garage below at heated rate + upper level residential cost
+    if (D.gsFinish === 'gsf_carriage') {
+      const garageFloor = (D.gsSqft || 480) * 145; // heated-shop rate for lower level
+      const upperSqft   = D.gsSqft || 480;          // upper level same footprint
+      const upperRate   = {standard:195, mid:245, high:310};
+      const upperCost   = upperSqft * (upperRate[D.gsCarriageFinish] || 220);
+      cost = garageFloor + upperCost;
+    }
+    cost += {gsfd_slab:10000, gsfd_frost:18000, gsfd_full:35000}[D.gsFoundation] || 10000;
+    cost += {'arch-shingle':0,'exposed-metal':22000,'standing-seam':42000}[D.gsRoof] || 0;
+    return Math.round(cost / 1000) * 1000;
+  }
+  // Home: base = living area × 175/sqft flat rate (standard custom shell)
+  // Upgrade adders carry all premiums above this baseline
+  const living = getLivingArea();
+  const base = Math.round((living * 175 + 12000) / 1000) * 1000;
+  return base;
+}
+
+// ── Premium selection count for dampening stacked upgrades ──
+function countPremiumSelections() {
+  let count = 0;
+  if (D.ceilHeight === 10)                                    count++;
+  if (D.foundation === 'icf-crawl' || D.foundation === 'icf-full') count++;
+  if (D.walls === 'icf-above')                               count++;
+  if (D.roof === 'standing-seam')                            count++;
+  if (D.roofComplex === 'complex')                           count++;
+  if (D.siding === 'mixed' || D.siding === 'boardbatten')    count++;
+  if (D.windowPackage === 'premium')                         count++;
+  if (D.hvac === 'infloor-only' || D.hvac === 'infloor-hp')  count++;
+  if (D.cab === 'custom')                                    count++;
+  if (D.bath === 'high')                                     count++;
+  if (D.floor === 'hardwood')                                count++;
+  if (D.trim === 'custom')                                   count++;
+  return count;
+}
+
+function calculateUpgradeAdders() {
+  if (D.type === 'garage') return 0;
+  const sqft   = D.sqft || 1400;
+  const living = getLivingArea();
+
+  // ── CORE ADDERS (structural/mechanical — multiplier 0.90) ──
+  let core = 0;
+
+  // Foundation upgrade above base slab/frost wall
+  const fndAdder = {'icf-slab':7000,'poured-crawl':10000,'poured-full':20000,'icf-crawl':16000,'icf-full':36000,unsure:14000};
+  core += fndAdder[D.foundation] || 0;
+
+  // Wall system
+  core += {'2x6-batt':0,'2x6-spray':10000,'icf-above':28000,unsure:5000}[D.walls] || 0;
+
+  // Roof material
+  core += {'arch-shingle':0,'exposed-metal':14000,'standing-seam':26000,unsure:4000}[D.roof] || 0;
+
+  // HVAC
+  core += {baseboard:5000,'mini-split':14000,'ducted-hp':20000,'propane-fa':14000,'infloor-only':25000,'infloor-hp':35000}[D.hvac] || 14000;
+
+  // Windows — standard included in base; incremental upgrades only
+  const WINDOW_RATE = {standard:0, larger:3, premium:6};
+  let packagePremium = living * (WINDOW_RATE[D.windowPackage] || 0);
+  let winCost = packagePremium;
+  if (D.windowColor === 'black') winCost = packagePremium * 1.25;
+  core += Math.round(winCost);
+
+  core = Math.round(core * 0.90);
+
+  // ── FINISH / SOFT ADDERS (multiplier 0.70) ──
+  let finish = 0;
+
+  // Ceiling height (9' is a modest upgrade; 10' is meaningful but still soft)
+  if (D.ceilHeight === 9)  finish += sqft * 3;   // modest — standard custom
+  if (D.ceilHeight === 10) finish += sqft * 9;   // meaningful premium upgrade
+
+  // Siding upgrade — per finished living sqft
+  const sidingPsf = {vinyl:0, engineered:7, boardbatten:9, mixed:12};
+  finish += (sidingPsf[D.siding] || 0) * living;
+
+  // Roof complexity and pitch
+  finish += {simple:0,moderate:7000,complex:15000}[D.roofComplex] || 0;
+  finish += {low:0,standard:3000,steep:10000}[D.roofPitch] || 0;
+
+  // Kitchen & interior finishes (reduced ~25% from previous)
+  finish += {stock:0,semi:6000,custom:12000}[D.cab] || 0;
+  finish += {laminate:0,quartz:3500,granite:7000}[D.counter] || 0;
+  finish += {laminate:0,engineered:5000,hardwood:10000}[D.floor] || 0;
+  finish += {standard:0,mid:4000,high:9000}[D.bath] || 0;   // ~25% reduction
+  finish += {standard:0,mid:4000,custom:9000}[D.trim] || 0;
+
+  finish = Math.round(finish * 0.70);
+
+  // ── OTHER ADDERS (layout/extras — multiplier 0.80) ──
+  let other = 0;
+
+  // Bed/bath layout adders above base (3 bed, 2 bath)
+  other += Math.max(0, (D.beds  || 3) - 3) * 7000;
+  other += Math.max(0, (D.baths || 2) - 2) * 17000;
+
+  // Electrical
+  if (D.elecService === 400) other += 12000;
+  ['el_ev','el_hottub','el_pool','el_solar','el_gen'].forEach(id => {
+    if (document.getElementById(id)?.checked) other += {el_ev:2000,el_hottub:1200,el_pool:1500,el_solar:2500,el_gen:3000}[id]||0;
+  });
+
+  // Extras
+  const xBuild = {x_fp:8000,x_wo:15000,x_en:10000,x_mud:5000,x_pan:3000};
+  Object.keys(xBuild).forEach(id => { if (document.getElementById(id)?.checked) other += xBuild[id]; });
+
+  // Finished basement adder (structural cost is in foundation adder; this covers fit-out labour & materials)
+  if (D.basement === 'bsmt_unfinished') {
+    // No finish cost — structural already covered by foundation adder
+  } else if (D.basement === 'bsmt_finished') {
+    const bsmtSqft = D.sqft; // Basement approx same footprint as main floor
+    const bsmtFinishRate = {basic:45, mid:70, full:100};
+    other += bsmtSqft * (bsmtFinishRate[D.basementFinish] || 55);
+  }
+
+  other = Math.round(other * 0.80);
+
+  // ── Combine buckets ──
+  let upgradeAdders = core + finish + other;
+
+  // ── Premium stacking dampener (applied after bucketed combination) ──
+  const premiumCount = countPremiumSelections();
+  let premiumDampener = 1;
+  if      (premiumCount >= 5) premiumDampener = 0.85;
+  else if (premiumCount >= 3) premiumDampener = 0.92;
+  upgradeAdders = Math.round((upgradeAdders * premiumDampener) / 1000) * 1000;
+
+  // ── Light soft cap for premium_custom tier only ──
+  const scope = getScopeTier();
+  if (scope.tier === 'premium_custom') {
+    upgradeAdders = Math.round((upgradeAdders * 0.92) / 1000) * 1000;
+  }
+
+  return upgradeAdders;
+}
+
+function calculateGarageCost() {
+  if (!D.garageType || D.garageType === 'none') return 0;
+  const GARAGE_SIZE_SQFT = {gs_1:280, gs_2:520, gs_2xl:620, gs_3:840};
+  const GARAGE_FINISH_RATE = {basic:75, heated:115};
+  const gSqft = GARAGE_SIZE_SQFT[D.garageSize] || 520;
+  const gRate = GARAGE_FINISH_RATE[D.garageFinish] || 75;
+  let cost = gSqft * gRate;
+  if (D.garageType === 'both') cost *= 1.75;
+  return Math.round(cost / 1000) * 1000;
+}
+
+function calculateFinalEstimate() {
+  if (D.type === 'garage') {
+    const base = calculateBaseBuildCost();
+    return {
+      baseBuild: base, upgradeAdders: 0, garageCost: 0,
+      minViableBase: base, viableBase: base,
+      buildLow: base, buildHigh: Math.round(base * 1.15 / 1000) * 1000,
+      scopeTier: 'n/a', minRate: 0, floorApplied: false
+    };
+  }
+  const scope        = getScopeTier();
+  const sqft         = getLivingArea();
+  const baseBuild    = calculateBaseBuildCost();
+  const upgradeAdders = calculateUpgradeAdders();
+  const garageCost   = calculateGarageCost();
+  const minViableBase = Math.round((sqft * scope.minRate) / 1000) * 1000;
+  // Floor applies to base ONLY — upgrades always stack on top
+  const viableBase   = Math.max(baseBuild, minViableBase);
+  const rawTotal     = viableBase + upgradeAdders + garageCost;
+  const buildLow     = Math.round(rawTotal / 1000) * 1000;
+  const buildHigh    = Math.round(rawTotal * 1.15 / 1000) * 1000;
+  return {
+    baseBuild, upgradeAdders, garageCost,
+    minViableBase, viableBase,
+    buildLow, buildHigh,
+    scopeTier: scope.tier, minRate: scope.minRate,
+    scopeScore: scope.score, strongDrivers: scope.strongDrivers,
+    floorApplied: viableBase > baseBuild
+  };
+}
+
+// Legacy wrapper — keeps any remaining internal callers working
+function calcEstimate() {
+  return calculateFinalEstimate().buildLow;
+}
+function calcAdjustedEstimate() {
+  const r = calculateFinalEstimate();
+  return { low: r.buildLow, high: r.buildHigh, normalLow: r.baseBuild, normalHigh: r.buildHigh, floorApplied: r.floorApplied, scope: { tier: r.scopeTier, minRate: r.minRate } };
+}
+function buildSwaps(est, max) {
+  const swaps = [];
+  if (D.foundation==='icf-full')       swaps.push({id:'sw1',desc:'Switch from ICF full basement to poured full basement — significantly reduces foundation cost while keeping the full lower level.'});
+  else if (D.foundation==='icf-crawl') swaps.push({id:'sw1',desc:'Switch from ICF crawl space to poured crawl space — still good insulation performance at a lower cost.'});
+  if (D.walls==='icf-above')           swaps.push({id:'sw2',desc:'Switch above-grade walls from ICF to 2×6 + spray foam — strong performance at a considerably lower installed cost.'});
+  else if (D.walls==='2x6-spray')      swaps.push({id:'sw3',desc:'Switch from spray foam to batt insulation — code-compliant, well-proven, and the most economical wall system.'});
+  if (D.roof==='standing-seam')        swaps.push({id:'sw4',desc:'Switch roof from standing seam metal to architectural shingles — the single largest roofing cost reduction available.'});
+  else if (D.roof==='exposed-metal')   swaps.push({id:'sw4b',desc:'Switch from exposed fastener metal to architectural shingles — still a quality roof at a significantly lower cost.'});
+  if (D.roofComplex==='complex')       swaps.push({id:'sw5',desc:'Simplify the roofline from complex to moderate — fewer valleys and no dormers meaningfully reduces framing and material cost.'});
+  if (D.roofPitch==='steep')           swaps.push({id:'sw6',desc:'Reduce roof pitch from steep to standard — lowers material quantities and simplifies installation.'});
+  if (D.hvac==='infloor-hp')           swaps.push({id:'sw7',desc:'Switch from in-floor radiant + heat pump to ducted heat pump only — same heating and cooling capability at a lower installed cost.'});
+  if (D.cab==='custom')                swaps.push({id:'sw8',desc:'Switch kitchen cabinets from custom millwork to semi-custom — very similar appearance with a meaningful difference in cost.'});
+  if (D.floor==='hardwood')            swaps.push({id:'sw9',desc:'Switch from solid hardwood to engineered hardwood — real wood veneer over a stable core, performs better in PEI humidity.'});
+  if (D.trim==='custom')               swaps.push({id:'sw10',desc:'Switch from custom millwork to mid-range trim — solid-core doors and craftsman profiles deliver a polished result at lower cost.'});
+  if (D.elecService===400)             swaps.push({id:'sw11',desc:'Reduce high-load items to bring the service back to 200A — eliminating one large load item is often all it takes.'});
+  if (swaps.length === 0) return;
+  const box = document.getElementById('r-swaps');
+  box.style.display = 'block';
+  const list = document.getElementById('swap-list');
+  list.innerHTML = '';
+  swaps.forEach(sw => {
+    const card = document.createElement('div');
+    card.className = 'swap-card' + (appliedSwaps[sw.id] ? ' applied' : '');
+    card.innerHTML = '<div class="swap-desc">' + sw.desc + '</div>'
+      + '<button class="swap-btn' + (appliedSwaps[sw.id] ? ' done' : '') + '">' + (appliedSwaps[sw.id] ? 'Noted \u2713' : 'Got it') + '</button>';
+    const btn = card.querySelector('.swap-btn');
+    if (!appliedSwaps[sw.id]) {
+      btn.addEventListener('click', () => { appliedSwaps[sw.id]=true; card.classList.add('applied'); btn.textContent='Noted \u2713'; btn.className='swap-btn done'; });
+    }
+    list.appendChild(card);
+  });
+}
+
+// ── Result ──
+// ── Safe DOM helpers ──
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+function setHTML(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = value;
+}
+
+function showResult() {
+  // ── Required field validation ──
+  const fn = document.getElementById('cfn')?.value?.trim() || '';
+  const em = document.getElementById('cem')?.value?.trim() || '';
+  if (!fn || !em) {
+    const cerrEl = document.getElementById('cerr');
+    if (cerrEl) cerrEl.style.display = 'block';
+    return;
+  }
+  const cerrEl = document.getElementById('cerr');
+  if (cerrEl) cerrEl.style.display = 'none';
+
+  // ── Confirm result step exists before proceeding ──
+  if (!document.getElementById('sresult')) {
+    console.error('Missing result step: sresult');
+    return;
+  }
+
+  try {
+  // ── Collect optional fields safely ──
+  D.fname    = fn;
+  D.lname    = document.getElementById('cln')?.value?.trim()  || '';
+  D.email    = em;
+  D.phone    = document.getElementById('cph')?.value?.trim()  || '';
+  D.notes    = document.getElementById('cnts')?.value?.trim() || '';
+  D.timeline = document.getElementById('tl')?.value           || '';
+  swapSavings = 0; appliedSwaps = {};
+
+  // ── Generate estimate ID ──
+  const now = new Date();
+  const datePart = now.getFullYear().toString()
+    + String(now.getMonth()+1).padStart(2,'0')
+    + String(now.getDate()).padStart(2,'0');
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const randPart = Array.from({length:4}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+  const estimateId = 'WH-' + datePart + '-' + randPart;
+  D.estimateId = estimateId;
+
+  // ── Reset all result sections before repopulating ──
+  setHTML('r-overbanner', '');
+  setHTML('r-summary', '');
+  setHTML('r-site-costs', '');
+  const swapsEl = document.getElementById('r-swaps');
+  if (swapsEl) swapsEl.style.display = 'none';
+  setHTML('swap-list', '');
+  document.getElementById('planning-range-box')?.classList.remove('visible');
+  const siteTog = document.getElementById('site-toggle');
+  if (siteTog) siteTog.checked = false;
+  setHTML('r-drafting', '');
+  const prevDrivers = document.getElementById('r-drivers');
+  if (prevDrivers) prevDrivers.remove();
+
+  // ── Calculate final estimate via shared engine ──
+  const result       = calculateFinalEstimate();
+  const buildLow     = result.buildLow;
+  const buildHigh    = result.buildHigh;
+  const floorApplied = result.floorApplied;
+  const scope        = { tier: result.scopeTier, minRate: result.minRate };
+  const normalBuildLow  = result.baseBuild;
+  const normalBuildHigh = result.buildHigh;
+
+  console.log('[WH Pricing]', {
+    baseBuild: result.baseBuild, upgradeAdders: result.upgradeAdders,
+    garageCost: result.garageCost, viableBase: result.viableBase,
+    buildLow, buildHigh, scopeTier: result.scopeTier, floorApplied
+  });
+
+  const hstLow  = Math.round(buildLow  * 0.15 / 1000) * 1000;
+  const hstHigh = Math.round(buildHigh * 0.15 / 1000) * 1000;
+
+  // ── Derived flags ──
+  const siteUnknown = D.site === 'unknown';
+
+  setText('r-greet', 'Hi ' + fn + ', here\u2019s your estimate');
+  setText('r-build', '$' + buildLow.toLocaleString() + ' \u2013 $' + buildHigh.toLocaleString());
+  setText('r-estimate-id', 'Estimate reference: ' + estimateId);
+
+  // ── Over-budget check ──
+  const max = D.budgetMax || 9999999;
+  const isOver = buildLow > max && D.budgetKey !== 'b450650' && D.budgetKey !== 'unsure';
+  if (isOver) {
+    setHTML('r-overbanner', '<div class="over-banner">Your selections are tracking above your stated range of ' + (BUDGETS[D.budgetKey]?.label||'') + '. The suggestions below identify the areas where a different decision would reduce your total cost most meaningfully.</div>');
+    buildSwaps(buildLow, max);
+  }
+
+  // ── Project snapshot / summary ──
+  const tlLbl  = {asap:'As soon as possible','6mo':'Within 6 months','1yr':'6\u201312 months','2yr':'1\u20132 years',planning:'Just planning'};
+  const fndLbl = {slab:"5\u2019 frost wall + slab",'icf-slab':'ICF frost wall + slab','poured-crawl':'Poured crawl space','poured-full':'Poured full basement','icf-crawl':'ICF crawl space','icf-full':'ICF full basement',unsure:'TBD'};
+  const wallLbl = {'2x6-batt':'2x6 + batt','2x6-spray':'2x6 + spray foam','icf-above':'ICF above grade',unsure:'TBD'};
+  const roofLbl = {'arch-shingle':'Arch shingle','exposed-metal':'Exposed fastener metal','standing-seam':'Standing seam metal',unsure:'TBD'};
+  const hvLbl   = {baseboard:'Electric baseboard','mini-split':'Mini split','ducted-hp':'Ducted heat pump','propane-fa':'Propane forced air','infloor-only':'In-floor radiant','infloor-hp':'In-floor + heat pump'};
+  const finLbl  = {stock:'Stock',semi:'Semi-custom',custom:'Custom',laminate:'Laminate',quartz:'Quartz',granite:'Granite',engineered:'Engineered hardwood',hardwood:'Solid hardwood',standard:'Standard',mid:'Mid-range',high:'High-end'};
+  const svLbl   = {full:'Fully serviced','power-only':'Power only',raw:'Raw land',unsure:'TBD'};
+  const psLbl   = {ps_explore:'Early exploration',ps_serious:'Researching seriously',ps_ready:'Ready to move',ps_designer:'Working with a designer'};
+  const plLbl   = {pl_none:'No plans yet',pl_sketches:'Rough sketches',pl_working:'Working with a designer',pl_full:'Full drawings'};
+  const dhLbl   = {dh_yes:'Yes — Windy Hill drafting',dh_maybe:'Maybe — want to discuss',dh_no:'No — have plans/designer'};
+  const landLbl = {land_own:'Own the land',land_looking:'Still looking',land_identified:'Identified a property',land_notyet:'Not started'};
+  const typeLabels = {home:'New custom home', garage:'Garage / shop'};
+
+  let rows = [
+    ['Budget range', BUDGETS[D.budgetKey]?.label||'\u2014'],
+    ['Project type', typeLabels[D.type]||'\u2014'],
+    ['Process stage', psLbl[D.processStage]||'\u2014'],
+    ['Plans status', plLbl[D.plansStatus]||'\u2014'],
+    ['Drafting help', dhLbl[D.draftingHelp]||'\u2014'],
+  ];
+  if (D.type==='home') {
+    const regionDisplay = document.getElementById('region-select')?.selectedOptions[0]?.text || D.region || '\u2014';
+    rows = rows.concat([
+      ['Land status', landLbl[D.landStatus]||'\u2014'],
+      ['Location', regionDisplay],
+      ['Lot servicing', svLbl[D.services]||'\u2014'],
+      ['Site', {easy:'Easy / mostly ready',moderate:'Some prep required',difficult:'Significant prep likely',unknown:'Unknown — not confirmed'}[D.site]||'\u2014'],
+      ['Size', D.sqft.toLocaleString()+' sq ft \u00b7 '+D.storeys+' storey \u00b7 '+D.beds+' bed / '+D.baths+' bath \u00b7 '+D.ceilHeight+"ft ceilings"],
+      ['Basement', {bsmt_none:'None (slab or crawl)',bsmt_unfinished:'Unfinished full basement',bsmt_finished:'Finished basement \u00b7 '+({basic:'Basic',mid:'Mid-range',full:'Full fit-out'}[D.basementFinish]||'TBD')}[D.basement]||'\u2014'],
+      ['Foundation', fndLbl[D.foundation]||'\u2014'],
+      ['Walls', wallLbl[D.walls]||'\u2014'],
+      ['Roof', [roofLbl[D.roof],D.roofComplex,D.roofPitch].filter(Boolean).join(' \u00b7 ')],
+      ['Siding', {vinyl:'Vinyl',engineered:'Engineered wood (CanExel)',boardbatten:'Board &amp; batten',mixed:'Mixed exterior'}[D.siding]||'\u2014'],
+      ['Windows', ({standard:'Standard vinyl',larger:'Larger package',premium:'Premium package'}[D.windowPackage]||'\u2014') + (D.windowColor==='black' ? ' \u00b7 Black exterior' : '')],
+      ['HVAC', hvLbl[D.hvac]||'\u2014'],
+      ['Electrical', (D.elecService||200)+'A service'],
+      ['Garage', D.garageType==='none'||!D.garageType?'None':D.garageType+' \u00b7 '+({gs_1:'1 car',gs_2:'2 car',gs_2xl:'2 car XL',gs_3:'3 car'}[D.garageSize]||'')],
+      ['Cabinets', finLbl[D.cab]||'\u2014'],
+      ['Counters', finLbl[D.counter]||'\u2014'],
+      ['Flooring', finLbl[D.floor]||'\u2014'],
+      ['Bathrooms', finLbl[D.bath]||'\u2014'],
+      ['Trim', finLbl[D.trim]||'\u2014'],
+    ]);
+    if (D.visionPriorities.length > 0) {
+      const vLbl = {kitchen:'Kitchen focus',outdoor:'Outdoor living',energy:'Energy efficiency',craft:'Craftsmanship',space:'Open layout',lowmaint:'Low maintenance',timeless:'Timeless design',value:'Resale value'};
+      rows.push(['Build priorities', D.visionPriorities.map(v=>vLbl[v]||v).join(', ')]);
+    }
+  } else if (D.type==='garage') {
+    const carriageUseLabel = {studio:'Studio / loft',suite:'Self-contained suite',guest:'Guest quarters'};
+    const carriageFinLabel = {standard:'Standard',mid:'Mid-range',high:'High-end'};
+    rows = rows.concat([
+      ['Size', D.gsSqft.toLocaleString()+' sq ft'],
+      ['Finish', D.gsFinish === 'gsf_carriage'
+        ? 'Carriage house \u00b7 ' + (carriageUseLabel[D.gsCarriageUse]||'TBD') + ' \u00b7 ' + (carriageFinLabel[D.gsCarriageFinish]||'TBD') + ' upper level'
+        : D.gsFinish||'\u2014'],
+      ['Roof', roofLbl[D.gsRoof]||'\u2014'],
+      ['Foundation', D.gsFoundation||'\u2014'],
+    ]);
+  }
+  rows = rows.concat([
+    ['HST (15%)', '$' + hstLow.toLocaleString() + ' \u2013 $' + hstHigh.toLocaleString()],
+    ['Plans uploaded', D.hasPlans?'Yes':'No'],
+    ['Timeline', tlLbl[D.timeline]||'\u2014'],
+    ['Contact', fn+' '+(D.lname||'')+' \u00b7 '+em+(D.phone?' \u00b7 '+D.phone:'')],
+    ...(D.notes?[['Notes',D.notes]]:[]),
+  ]);
+  setHTML('r-summary',
+    '<div class="rc-title">Project snapshot</div>' +
+    rows.map(([l,v])=>'<div class="srow"><span class="srow-lbl">'+l+'</span><span class="srow-val">'+v+'</span></div>').join(''));
+
+  // ── What's driving your cost ──
+  if (D.type === 'home') {
+    const drivers = [];
+    const xBeds  = Math.max(0, (D.beds  || 3) - 3);
+    const xBaths = Math.max(0, (D.baths || 2) - 2);
+
+    if (D.ceilHeight === 9)  drivers.push('9\u2019 ceilings increase wall framing, drywall, finishing, and mechanical requirements across the main floor.');
+    if (D.ceilHeight === 10) drivers.push('10\u2019 ceilings are a premium upgrade with a larger impact on framing, drywall, finishes, and mechanical planning.');
+    if (xBeds > 0)  drivers.push('Additional bedroom' + (xBeds > 1 ? 's' : '') + ' above the standard three increase framing, insulation, drywall, doors, trim, and electrical scope.');
+    if (xBaths > 0) drivers.push('Additional bathroom' + (xBaths > 1 ? 's' : '') + ' above the standard two increase plumbing rough-in, fixtures, ventilation, tile, vanity, and labour.');
+    const premiumFnd = ['icf-crawl','icf-full','poured-full'];
+    if (premiumFnd.includes(D.foundation)) drivers.push('Your foundation choice (' + (fndLbl[D.foundation]||D.foundation) + ') increases structure, insulation, and excavation scope.');
+    if (D.walls === 'icf-above')      drivers.push('ICF above-grade walls increase structure and envelope costs — and deliver the strongest long-term insulation performance.');
+    else if (D.walls === '2x6-spray') drivers.push('Spray foam wall insulation increases material and install cost over batt insulation.');
+    if (D.roof === 'standing-seam')       drivers.push('Standing seam metal roofing increases material and labour cost compared to shingles.');
+    else if (D.roof === 'exposed-metal')  drivers.push('Exposed fastener metal roofing increases material cost over architectural shingles.');
+    if (D.roofComplex === 'complex')      drivers.push('A complex roofline with multiple pitches or dormers increases framing, material, and labour scope.');
+    if (D.roofPitch === 'steep')          drivers.push('A steep roof pitch increases material quantities and installation complexity.');
+    if (D.siding === 'boardbatten') drivers.push('Board and batten siding involves more labour and detailing than vinyl — a custom-look choice that increases the exterior scope.');
+    if (D.siding === 'mixed')       drivers.push('A mixed exterior package combines multiple siding materials — the most involved exterior finish option.');
+    if (D.siding === 'engineered')  drivers.push('Engineered wood siding increases material and installation cost over standard vinyl.');
+    if (D.windowPackage === 'premium') drivers.push('A premium window package increases the estimate due to larger openings and upgraded unit quality.');
+    if (D.windowPackage === 'larger')  drivers.push('A larger window package increases glazing area and natural light — and adds to window cost.');
+    if (D.windowColor === 'black')     drivers.push('Black exterior windows increase material and supplier cost over standard white or tan frames.');
+    if (D.hvac === 'infloor-hp' || D.hvac === 'infloor-only') drivers.push('In-floor radiant heating involves a boiler, manifolds, and tubing throughout the floor — a complex mechanical scope that increases install cost.');
+    if (D.cab === 'custom')      drivers.push('Custom kitchen millwork increases cabinet cost significantly over semi-custom or stock options.');
+    if (D.counter === 'granite') drivers.push('Granite countertops increase material cost over quartz or laminate.');
+    if (D.floor === 'hardwood')  drivers.push('Solid hardwood flooring increases material and installation cost over engineered or LVP options.');
+    if (D.bath === 'high')       drivers.push('High-end bathroom fixtures and tile increase material and installation cost across all bathrooms.');
+    if (D.trim === 'custom')     drivers.push('Custom interior millwork increases the trim and door scope meaningfully.');
+    if (D.elecService === 400)   drivers.push('A 400A electrical service is required for your combination of heating and high-load items — this increases the electrical scope.');
+    if (D.garageType && D.garageType !== 'none') drivers.push('Garage size and finish level increase total project cost.');
+
+    if (drivers.length > 0) {
+      const driverHtml = '<div class="rc" id="r-drivers"><div class="rc-title">What\'s driving your cost</div>'
+        + drivers.map(d => '<div class="srow" style="border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--ink);line-height:1.6">' + d + '</span></div>').join('')
+        + '</div>';
+      const siteCostsEl = document.getElementById('r-site-costs');
+      if (siteCostsEl) siteCostsEl.insertAdjacentHTML('beforebegin', driverHtml);
+    }
+  }
+
+  // ── Site & owner costs section — ranges only, never hard numbers ──
+  if (D.type === 'home') {
+    // Determine which site items are likely needed based on selections
+    const needsSeptic = D.services === 'power-only' || D.services === 'raw' || document.getElementById('x_septic')?.checked;
+    const needsWell   = D.services === 'power-only' || D.services === 'raw' || document.getElementById('x_well')?.checked;
+    const needsPower  = D.services === 'raw';
+    const needsDrive  = document.getElementById('x_drive')?.checked || D.site === 'moderate' || D.site === 'difficult' || siteUnknown;
+    const needsPrep   = D.site === 'moderate' || D.site === 'difficult' || siteUnknown;
+
+    const siteItems = [];
+    if (needsWell)   siteItems.push(['Well / water system',    '$7,000 \u2013 $22,000+']);
+    if (needsSeptic) siteItems.push(['Septic system',          '$18,000 \u2013 $40,000+']);
+    if (needsPower)  siteItems.push(['Power / lot servicing',  '$5,000 \u2013 $25,000+']);
+    if (needsDrive)  siteItems.push(['Driveway &amp; grading', '$8,000 \u2013 $35,000+']);
+    if (needsPrep)   siteItems.push(['Site prep / clearing',   '$5,000 \u2013 $50,000+']);
+    // Always show the section for home builds so users aren't surprised
+    if (siteItems.length === 0) siteItems.push(['Site preparation &amp; services', 'Varies — discuss at consultation']);
+
+    // Store planning range midpoints for toggle
+    const siteMidpoints = {
+      well: needsWell   ? 15000 : 0,
+      septic: needsSeptic ? 28000 : 0,
+      power: needsPower  ? 15000 : 0,
+      drive: needsDrive  ? 20000 : 0,
+      prep:  needsPrep   ? 25000 : 0,
+    };
+    const sitePlanLow  = Object.values(siteMidpoints).reduce((a,b)=>a+b,0) * 0.7;
+    const sitePlanHigh = Object.values(siteMidpoints).reduce((a,b)=>a+b,0) * 1.4;
+    window._sitePlanLow  = Math.round(sitePlanLow  / 1000) * 1000;
+    window._sitePlanHigh = Math.round(sitePlanHigh / 1000) * 1000;
+    window._buildLow  = buildLow;
+    window._buildHigh = buildHigh;
+
+    const siteRowsHtml = siteItems.map(([lbl,rng]) =>
+      `<div class="site-cost-row"><span class="site-cost-lbl">${lbl}</span><span class="site-cost-range">${rng}</span></div>`
+    ).join('');
+
+    setHTML('r-site-costs',
+      `<div class="site-costs-card">
+        <div class="site-costs-eyebrow">Site &amp; owner costs</div>
+        <div class="site-costs-title">Not included in your build price</div>
+        <div class="site-costs-subtitle">Separate from Windy Hill's scope</div>
+        <div class="site-costs-intro">These costs depend heavily on the specific property. Some builders don't talk about this upfront — but they're part of almost every project, so it's better you see them now.</div>
+        ${siteRowsHtml}
+        <div class="site-costs-footer">Final pricing depends on site conditions, soil testing, utility runs, access, and coordination with local contractors. These are planning ranges, not quotes.${siteUnknown ? '<br><strong>Unknown site conditions should be confirmed before relying too heavily on this estimate.</strong>' : ''}</div>
+      </div>`);
+
+    // Show the toggle
+    const toggleWrap = document.getElementById('r-toggle-wrap');
+    if (toggleWrap) toggleWrap.style.display = 'block';
+  }
+
+  // ── Conditional drafting section ──
+  if (D.draftingHelp === 'dh_yes' || D.draftingHelp === 'dh_maybe') {
+    const draftCopy = D.draftingHelp === 'dh_yes'
+      ? 'Great — we\'ll make sure to talk through the drafting process at the consultation. Concept design starts at $2,500–$4,000. The construction drawings fee is credited in full toward your build contract if you move forward with Windy Hill.'
+      : 'We\'re happy to walk you through how the drafting process works and whether it makes sense for your project. No obligation — just a conversation.';
+    setHTML('r-drafting',
+      `<div class="drafting-result-box">
+        <div class="drafting-result-title">Plans &amp; drafting</div>
+        <p>${draftCopy}</p>
+      </div>`);
+  }
+
+  // ── Structured estimate report ──
+  const estimateReport = {
+    estimateId: estimateId,
+    createdAt: new Date().toISOString(),
+    projectType: D.type,
+    budget: D.budgetKey,
+    planningStage: D.processStage,
+    plansStatus: D.plansStatus,
+    draftingHelp: D.draftingHelp,
+    landStatus: D.landStatus,
+    region: D.region,
+    lotServicing: D.services,
+    siteCondition: D.site,
+    home: D.type === 'home' ? {
+      mainFloorSqft: D.sqft,
+      storeys: D.storeys,
+      finishedLivingArea: getLivingArea(),
+      bedrooms: D.beds,
+      bathrooms: D.baths,
+      ceilingHeight: D.ceilHeight,
+      foundation: D.foundation,
+      walls: D.walls,
+      roof: D.roof,
+      roofComplexity: D.roofComplex,
+      roofPitch: D.roofPitch,
+      siding: D.siding,
+      windowPackage: D.windowPackage,
+      windowColor: D.windowColor,
+      hvac: D.hvac,
+      electricalService: D.elecService,
+      garageType: D.garageType,
+      garageSize: D.garageSize,
+      garageFinish: D.garageFinish,
+      kitchenCabinets: D.cab,
+      countertops: D.counter,
+      flooring: D.floor,
+      bathroomFinish: D.bath,
+      interiorTrim: D.trim,
+      showerType: D.showerType,
+      visionPriorities: D.visionPriorities,
+      extras: {
+        evCharger:          document.getElementById('el_ev')?.checked     || false,
+        hotTub:             document.getElementById('el_hottub')?.checked || false,
+        pool:               document.getElementById('el_pool')?.checked   || false,
+        shopPower:          document.getElementById('el_shop')?.checked   || false,
+        solarRoughIn:       document.getElementById('el_solar')?.checked  || false,
+        generatorTransfer:  document.getElementById('el_gen')?.checked    || false,
+        septic:             document.getElementById('x_septic')?.checked  || false,
+        well:               document.getElementById('x_well')?.checked    || false,
+        driveway:           document.getElementById('x_drive')?.checked   || false,
+        deckOrPorch:        document.getElementById('x_deck')?.checked    || false,
+        walkoutBasement:    document.getElementById('x_wo')?.checked      || false,
+        ensuite:            document.getElementById('x_en')?.checked      || false,
+        mudroom:            document.getElementById('x_mud')?.checked     || false,
+        pantry:             document.getElementById('x_pan')?.checked     || false,
+        standbyGenerator:   document.getElementById('x_gen2')?.checked    || false,
+        fireplace:          document.getElementById('x_fp')?.checked      || false,
+      }
+    } : null,
+    garage: D.type === 'garage' ? {
+      sqft: D.gsSqft,
+      finish: D.gsFinish,
+      roof: D.gsRoof,
+      foundation: D.gsFoundation
+    } : null,
+    estimate: {
+      normalBuildLow:  result.baseBuild,
+      normalBuildHigh: result.buildHigh,
+      buildLow:        buildLow,
+      buildHigh:       buildHigh,
+      upgradeAdders:   result.upgradeAdders,
+      garageCost:      result.garageCost,
+      hstLow:          hstLow,
+      hstHigh:         hstHigh,
+      planningLow:     buildLow  + (window._sitePlanLow  || 0),
+      planningHigh:    buildHigh + (window._sitePlanHigh || 0),
+      sitePlanLow:     window._sitePlanLow  || 0,
+      sitePlanHigh:    window._sitePlanHigh || 0,
+      scopeTier:       result.scopeTier,
+      minRate:         result.minRate,
+      scopeScore:      result.scopeScore,
+      strongDrivers:   result.strongDrivers,
+      floorApplied:    result.floorApplied,
+      confidence:      siteUnknown ? 'lower' : (D.services === 'unsure' ? 'moderate' : 'standard')
+    },
+    contact: {
+      firstName: D.fname,
+      lastName: D.lname,
+      email: D.email,
+      phone: D.phone,
+      timeline: D.timeline,
+      notes: D.notes,
+      hasPlans: D.hasPlans
+    }
+  };
+  window.windyhillReport = estimateReport;
+  console.log('[Windy Hill Estimate]', estimateReport);
+  const payload = document.getElementById('report-payload');
+  if (payload) payload.value = JSON.stringify(estimateReport, null, 2);
+
+  goTo('sresult');
+
+  } catch (err) {
+    console.error('Estimate result error:', err);
+    alert('Something went wrong generating your estimate. Please check your selections and try again.');
+  }
+}
+
+// ── Planning range toggle ──
+function togglePlanningRange() {
+  const on  = document.getElementById('site-toggle').checked;
+  const box = document.getElementById('planning-range-box');
+  box.classList.toggle('visible', on);
+  if (on) {
+    const totalLow  = (window._buildLow  || 0) + (window._sitePlanLow  || 0);
+    const totalHigh = (window._buildHigh || 0) + (window._sitePlanHigh || 0);
+    document.getElementById('planning-range-value').textContent =
+      '$' + totalLow.toLocaleString() + ' \u2013 $' + totalHigh.toLocaleString();
+  }
+}
+
+// ── Image pop-out preview ──
+function setupCardPreviews() {
+  // Create shared preview element
+  const preview = document.createElement('div');
+  preview.className = 'oc-preview';
+  preview.id = 'card-preview';
+  document.body.appendChild(preview);
+
+  let hideTimer = null;
+
+  function showPreview(el, imgUrl) {
+    if (window.innerWidth <= 700) return;
+    clearTimeout(hideTimer);
+    preview.style.backgroundImage = 'url(' + imgUrl + ')';
+    preview.classList.add('visible');
+    positionPreview(el);
+  }
+
+  function hidePreview() {
+    hideTimer = setTimeout(() => preview.classList.remove('visible'), 80);
+  }
+
+  function positionPreview(anchor) {
+    const rect = anchor.getBoundingClientRect();
+    const pw = 290, ph = 145, margin = 10;
+    let top = rect.top - ph - margin;
+    let left = rect.left + (rect.width / 2) - (pw / 2);
+    // Clamp horizontal
+    left = Math.max(margin, Math.min(left, window.innerWidth - pw - margin));
+    // If would go above viewport, show below instead
+    if (top < margin) top = rect.bottom + margin;
+    preview.style.left = left + 'px';
+    preview.style.top  = top  + 'px';
+  }
+
+  // Use event delegation on document for dynamically-built cards
+  document.addEventListener('mouseover', e => {
+    const card = e.target.closest('.oc.has-img');
+    if (!card) return;
+    const imgEl = card.querySelector('.oc-img');
+    const imgUrl = imgEl?.dataset?.img;
+    if (imgUrl) showPreview(card, imgUrl);
+  });
+  document.addEventListener('mouseout', e => {
+    if (!e.target.closest('.oc.has-img')) return;
+    hidePreview();
+  });
+  // Keyboard focus support
+  document.addEventListener('focusin', e => {
+    const card = e.target.closest('.oc.has-img');
+    if (!card) return;
+    const imgEl = card.querySelector('.oc-img');
+    const imgUrl = imgEl?.dataset?.img;
+    if (imgUrl) showPreview(card, imgUrl);
+  });
+  document.addEventListener('focusout', e => {
+    if (!e.target.closest('.oc.has-img')) return;
+    hidePreview();
+  });
+}
+
+// ── Apply data-img attributes as background images ──
+function applyCardImages(scope) {
+  const root = scope || document;
+  root.querySelectorAll('.oc-img[data-img]').forEach(el => {
+    el.style.backgroundImage = 'url(' + el.dataset.img + ')';
+  });
+}
+
+// ── Static selections ──
+function setupStaticSelections() {
+  const pairs = [
+    ['ps_explore','processStage','ps_explore'],['ps_serious','processStage','ps_serious'],['ps_ready','processStage','ps_ready'],['ps_designer','processStage','ps_designer'],
+    ['land_own','landStatus','land_own'],['land_looking','landStatus','land_looking'],['land_identified','landStatus','land_identified'],['land_notyet','landStatus','land_notyet'],
+    ['sv_full','services','full'],['sv_power','services','power-only'],['sv_raw','services','raw'],['sv_unsure','services','unsure'],
+    ['si_easy','site','easy'],['si_mod','site','moderate'],['si_hard','site','difficult'],['si_unknown','site','unknown'],
+    ['gt_att','garageType','attached'],['gt_det','garageType','detached'],['gt_both','garageType','both'],['gt_none','garageType','none'],
+    ['gs_1','garageSize','gs_1'],['gs_2','garageSize','gs_2'],['gs_2xl','garageSize','gs_2xl'],['gs_3','garageSize','gs_3'],
+    ['gf_basic','garageFinish','basic'],['gf_heated','garageFinish','heated'],
+    ['gss_1','gsPreset','1car'],['gss_2','gsPreset','2car'],['gss_2xl','gsPreset','2carxl'],['gss_3','gsPreset','3car'],['gss_large','gsPreset','large'],
+    ['gsf_basic','gsFinish','gsf_basic'],['gsf_heated','gsFinish','gsf_heated'],['gsf_pro','gsFinish','gsf_pro'],
+    ['wc_standard','windowColor','standard'],['wc_black','windowColor','black'],
+    ['gsfd_slab','gsFoundation','gsfd_slab'],['gsfd_frost','gsFoundation','gsfd_frost'],['gsfd_full','gsFoundation','gsfd_full'],
+    ['sh_combo','showerType','combo'],['sh_walkin','showerType','walkin'],['sh_both','showerType','both'],
+  ];
+  pairs.forEach(([id,key,val]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      if (key==='type') { populateBudgetGrid(); }
+      if (key==='gsPreset') {
+        const preset = {'1car':240,'2car':480,'2carxl':576,'3car':840,'large':1200};
+        D.gsSqft = preset[val]||480;
+        document.getElementById('sl_gssqft').value = D.gsSqft;
+        slUpd('gssqft', D.gsSqft.toLocaleString()+' sq ft');
+      }
+      if (key==='garageType') { setTimeout(updateGarageSection, 0); updTracker(); }
+      if (key==='garageSize' || key==='garageFinish') updTracker();
+      if (key==='windowColor' || key==='windowPackage') updTracker();
+      ocSel(el, key, val);
+    });
+  });
+
+  // Plans status cards — need special handler for conditional display
+  ['pl_none','pl_sketches','pl_working','pl_full'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      document.querySelectorAll('#s3-pl-grid .oc').forEach(c=>c.classList.remove('sel'));
+      el.classList.add('sel');
+      D.plansStatus = id;
+      updPlansContext(id);
+    });
+  });
+
+  // Drafting-help cards
+  ['dh_yes','dh_maybe','dh_no'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      document.querySelectorAll('#s3-dh-grid .oc').forEach(c=>c.classList.remove('sel'));
+      el.classList.add('sel');
+      D.draftingHelp = id;
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  populateBudgetGrid();
+  setupStaticSelections();
+  setupVisionCards();
+  setupCardPreviews();
+  setupGridDelegation();
+  updSizeConstraints();
+  applyCardImages();
+});
+</script>
+<script>
+  function sendHeightToParent() {
+    const height = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+    window.parent.postMessage({
+      type: "resize-estimator",
+      height: height + 40
+    }, "*");
+  }
+  window.addEventListener("load", sendHeightToParent);
+  window.addEventListener("resize", sendHeightToParent);
+  setInterval(sendHeightToParent, 500);
+
+  window.addEventListener("wheel", function(e) {
+    window.parent.postMessage({
+      type: "scroll-estimator",
+      deltaY: e.deltaY,
+      deltaX: e.deltaX
+    }, "*");
+  }, { passive: true });
+</script>
+</body>
+</html>
